@@ -1,0 +1,16 @@
+[package]
+name = "api-tareas"
+version = "0.1.0"
+edition = "2024"
+
+# Versiones comprobadas en crates.io en diciembre de 2026.
+[dependencies]
+axum = "0.8.9"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "sync"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+# Para probar la API sin abrir un puerto (ver tests/api.rs).
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

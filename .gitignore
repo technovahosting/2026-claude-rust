@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.cache-voz/
+# Lo que compila cargo: no se sube
+target/

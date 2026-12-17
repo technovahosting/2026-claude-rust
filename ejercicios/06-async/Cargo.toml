@@ -1,0 +1,12 @@
+[package]
+name = "asincrono"
+version = "0.1.0"
+edition = "2024"
+
+# Versiones comprobadas en crates.io en diciembre de 2026.
+[dependencies]
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+# "test-util" permite pausar el reloj en las pruebas: una espera de 300 ms no tarda nada.
+tokio = { version = "1.54", features = ["test-util"] }

@@ -1,0 +1,7 @@
+[package]
+name = "structs-enums"
+version = "0.1.0"
+edition = "2024"
+
+# Sin dependencias: se compila y se prueba sin internet.
+[dependencies]
