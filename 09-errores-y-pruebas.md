@@ -96,6 +96,8 @@ impl From<std::io::Error> for ErrorApi {
 
 En un proyecto real, en lugar de `eprintln!` se usa una biblioteca de registro como `tracing`. Queda fuera de este curso.
 
+<!-- capitulo -->
+
 ## Pruebas
 
 Tres cosas hacen que una API de Axum sea fácil de probar:

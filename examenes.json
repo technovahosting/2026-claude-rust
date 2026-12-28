@@ -1,0 +1,830 @@
+{
+ "leccion1": [
+  {
+   "p": "¿Qué herramienta usas todos los días para crear proyectos, compilar y probar?",
+   "ops": [
+    "cargo",
+    "rustc",
+    "rustup"
+   ],
+   "ok": "cargo",
+   "bien": "Correcto. cargo crea proyectos, compila, prueba y baja bibliotecas. rustc es el compilador y casi nunca lo llamas tú.",
+   "mal": "No. Mira la tabla de las tres piezas que trae rustup: una de ellas es «la herramienta de todos los días».",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "En Cargo.toml dice edition = \"2024\". ¿Qué es la edición?",
+   "ops": [
+    "La versión del compilador",
+    "El «dialecto» del lenguaje",
+    "La versión de tu proyecto"
+   ],
+   "ok": "El «dialecto» del lenguaje",
+   "bien": "Correcto. La edición es el dialecto del lenguaje. Un compilador nuevo entiende todas las ediciones.",
+   "mal": "No. La lección aclara que la edición no es la versión del compilador. Repasa qué es.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "Quieres saber rápido si tu código compila, sin crear el programa. ¿Qué orden usas?",
+   "ops": [
+    "cargo run",
+    "cargo fmt",
+    "cargo check"
+   ],
+   "ok": "cargo check",
+   "bien": "Correcto. cargo check revisa que compile sin crear el programa, y es rápida. Se usa todo el tiempo.",
+   "mal": "No. Una orden compila y ejecuta, otra ordena el formato. Busca la que solo revisa.",
+   "repaso": "Las órdenes de cada día"
+  }
+ ],
+ "leccion1-2": [
+  {
+   "p": "¿En qué orden se lee cualquier error de Rust?",
+   "ops": [
+    "Primera línea, flecha -->, dibujo con ^^^ y al final help:",
+    "Primero help:, porque ya trae el arreglo",
+    "Solo el dibujo con las marcas ^^^"
+   ],
+   "ok": "Primera línea, flecha -->, dibujo con ^^^ y al final help:",
+   "bien": "Correcto. Primero qué pasó y su código, luego dónde, luego el dibujo y al final la propuesta de arreglo.",
+   "mal": "No. La ayuda suele ser buena, pero no siempre es la que conviene. El orden empieza por arriba.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "¿Para qué sirve el archivo CLAUDE.md de tu carpeta de práctica?",
+   "ops": [
+    "Instala Claude Code",
+    "Guarda tus reglas, y el agente las lee al empezar",
+    "Guarda lo que compila cargo"
+   ],
+   "ok": "Guarda tus reglas, y el agente las lee al empezar",
+   "bien": "Correcto. Ahí escribes tus reglas, por ejemplo no usar unwrap() ni añadir dependencias sin preguntar.",
+   "mal": "No. Lo compilado va en target/. Repasa qué se escribe dentro de ese archivo.",
+   "repaso": "Trabajar con el agente"
+  },
+  {
+   "p": "El agente dice que todo compila y que las pruebas pasan. ¿Qué haces?",
+   "ops": [
+    "Le crees y sigues",
+    "Le pides que lo diga otra vez",
+    "Ejecutas tú cargo check, cargo clippy y cargo test"
+   ],
+   "ok": "Ejecutas tú cargo check, cargo clippy y cargo test",
+   "bien": "Correcto. No te quedes con lo que diga el agente: compruébalo tú.",
+   "mal": "No. La lección dice que no te quedes con la palabra del agente.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion2": [
+  {
+   "p": "Escribes let puntos = 0; y más abajo quieres cambiar puntos. ¿Qué pasa?",
+   "ops": [
+    "No se puede: hay que declararla con let mut",
+    "Se cambia sin problema",
+    "Rust la convierte en texto"
+   ],
+   "ok": "No se puede: hay que declararla con let mut",
+   "bien": "Correcto. En Rust una variable no se puede cambiar si no lo pides con mut.",
+   "mal": "No. Repasa la primera diferencia con PHP, Python y JavaScript.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "En una función, ¿qué valor se devuelve si no usas return?",
+   "ops": [
+    "El de la primera línea",
+    "El de la última línea, si no lleva punto y coma",
+    "Ninguno: siempre hace falta return"
+   ],
+   "ok": "El de la última línea, si no lleva punto y coma",
+   "bien": "Correcto. La última línea sin punto y coma es el valor que se devuelve. return se usa solo para salir antes.",
+   "mal": "No. Mira qué dice la lección sobre la última línea y el punto y coma.",
+   "repaso": "Funciones"
+  },
+  {
+   "p": "¿Qué números recorre for i in 1..3?",
+   "ops": [
+    "1 y 2",
+    "1, 2 y 3"
+   ],
+   "ok": "1 y 2",
+   "bien": "Correcto. 1..3 no incluye el 3. Para incluirlo se escribe 1..=3.",
+   "mal": "No. Mira el comentario del bucle for: hay dos formas de escribir el rango.",
+   "repaso": "if y bucles"
+  }
+ ],
+ "leccion2-2": [
+  {
+   "p": "let cantidad = 3; let precio = 2.5; y luego cantidad * precio no compila. ¿Por qué?",
+   "ops": [
+    "Rust no convierte tipos por su cuenta: hay que convertir uno a mano",
+    "Falta un punto y coma",
+    "precio tendría que ser mut"
+   ],
+   "ok": "Rust no convierte tipos por su cuenta: hay que convertir uno a mano",
+   "bien": "Correcto. Un entero y un decimal no se mezclan. El arreglo es f64::from(cantidad) * precio.",
+   "mal": "No. Fíjate en los tipos: uno es entero y el otro es decimal.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "Una función promete devolver i32 y su última línea es n * 2; (con punto y coma). ¿Qué pasa?",
+   "ops": [
+    "Devuelve n * 2 igual",
+    "Error E0308: con el punto y coma no devuelve nada",
+    "Devuelve 0"
+   ],
+   "ok": "Error E0308: con el punto y coma no devuelve nada",
+   "bien": "Correcto. Con el punto y coma la función devuelve () («nada»), y había prometido un i32.",
+   "mal": "No. Repasa el tercer error: qué cambia el punto y coma en la última línea.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "El agente convirtió un número con x as u8. ¿Por qué conviene preguntar?",
+   "ops": [
+    "Porque as es más lento",
+    "Porque as no compila",
+    "Porque as puede cortar el número sin avisar"
+   ],
+   "ok": "Porque as puede cortar el número sin avisar",
+   "bien": "Correcto. as puede cortar el número. Pregunta si sirve from o try_from.",
+   "mal": "No. as sí compila. Piensa qué le pasa a un número grande al meterlo en un u8.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion3": [
+  {
+   "p": "¿Cómo libera Rust la memoria?",
+   "ops": [
+    "Con reglas de dueño y préstamo que se comprueban al compilar",
+    "Con un recolector de basura mientras el programa corre",
+    "No la libera nunca"
+   ],
+   "ok": "Con reglas de dueño y préstamo que se comprueban al compilar",
+   "bien": "Correcto. Rust no tiene recolector: usa tres reglas que se comprueban al compilar.",
+   "mal": "No. Eso hacen PHP, Python y JavaScript. Repasa qué usa Rust en su lugar.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "a es un String. Después de let b = a; intentas usar a. ¿Qué pasa?",
+   "ops": [
+    "Funciona: a y b son el mismo texto",
+    "Error E0382: el valor se movió a b",
+    "a queda vacía, pero se puede usar"
+   ],
+   "ok": "Error E0382: el valor se movió a b",
+   "bien": "Correcto. El valor cambió de dueño. En Rust b = a deja un solo nombre, no dos.",
+   "mal": "No. En otros lenguajes quedan dos nombres para el mismo dato. En Rust no.",
+   "repaso": "Parte 1"
+  },
+  {
+   "p": "Con let a = 5; let b = a; sí puedes seguir usando a. ¿Por qué?",
+   "ops": [
+    "Porque los números no tienen dueño",
+    "Porque el compilador añade clone() solo",
+    "Porque los enteros son Copy: se copian en lugar de moverse"
+   ],
+   "ok": "Porque los enteros son Copy: se copian en lugar de moverse",
+   "bien": "Correcto. Los tipos pequeños y simples, como los enteros, se copian. String y Vec no: se mueven.",
+   "mal": "No. El compilador no añade nada por su cuenta. Repasa qué tipos se copian solos.",
+   "repaso": "Parte 2"
+  }
+ ],
+ "leccion3-2": [
+  {
+   "p": "Una función solo va a leer un texto. ¿Qué tipo de parámetro conviene?",
+   "ops": [
+    "&str",
+    "String",
+    "&mut String"
+   ],
+   "ok": "&str",
+   "bien": "Correcto. &str es texto prestado. Acepta \"literal\" y también &mi_string.",
+   "mal": "No. Uno se queda con el texto y otro lo cambia. Busca el que solo lo mira.",
+   "repaso": "Parte 3"
+  },
+  {
+   "p": "El error E0502 marca tres lugares. ¿Cuál es la clave para arreglarlo?",
+   "ops": [
+    "El número del error",
+    "Dónde se sigue usando el préstamo de lectura",
+    "Dónde se creó la lista"
+   ],
+   "ok": "Dónde se sigue usando el préstamo de lectura",
+   "bien": "Correcto. Un préstamo termina en su último uso. Si usas ese valor antes del cambio, el error desaparece.",
+   "mal": "No. Repasa las tres marcas: una de ellas dice cuál es la clave.",
+   "repaso": "Parte 4"
+  },
+  {
+   "p": "fn crear() -> &String devuelve una referencia a una variable creada dentro, y no compila. ¿Cuál es el arreglo?",
+   "ops": [
+    "Devolver &'static String",
+    "Poner 'a en todas partes",
+    "Devolver el valor entero: fn crear() -> String"
+   ],
+   "ok": "Devolver el valor entero: fn crear() -> String",
+   "bien": "Correcto. Así el dueño pasa a ser quien llama. La propuesta 'static casi nunca es lo que quieres.",
+   "mal": "No. La lección dice que no aceptes esa propuesta del compilador. Piensa en quién debería ser el dueño.",
+   "repaso": "Parte 5"
+  }
+ ],
+ "leccion3-3": [
+  {
+   "p": "Una función tiene el parámetro texto: String. ¿Qué pasa con quien la llama?",
+   "ops": [
+    "Ya no puede usar ese texto: la función se lo queda",
+    "Lo sigue teniendo, igual",
+    "Lo sigue teniendo, cambiado"
+   ],
+   "ok": "Ya no puede usar ese texto: la función se lo queda",
+   "bien": "Correcto. String sin & significa «me lo quedo».",
+   "mal": "No. Mira la tabla: cada firma dice algo distinto. Sin & no es un préstamo.",
+   "repaso": "Resumen de firmas"
+  },
+  {
+   "p": "Tenías un error de préstamo y el agente lo arregló con un .clone() nuevo. ¿Qué te preguntas?",
+   "ops": [
+    "Nada: clone() siempre es correcto",
+    "¿Hacían falta dos copias, o bastaba con prestar con &?",
+    "¿Por qué no usó unsafe?"
+   ],
+   "ok": "¿Hacían falta dos copias, o bastaba con prestar con &?",
+   "bien": "Correcto. El agente tiende a salir por el camino corto. Muchas veces bastaba con prestar.",
+   "mal": "No. unsafe nunca se usa en este curso. Repasa las señales a las que debes estar atento.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "Tienes un error de propiedad. ¿Qué le pides al agente?",
+   "ops": [
+    "El código arreglado, sin explicación",
+    "Que lo arregle como pueda",
+    "Que explique qué regla rompe, en qué línea, y dos arreglos sin clone()"
+   ],
+   "ok": "Que explique qué regla rompe, en qué línea, y dos arreglos sin clone()",
+   "bien": "Correcto. Así aprendes la regla en lugar de solo pegar un arreglo.",
+   "mal": "No. Repasa el pedido: dice qué no debe darte el agente.",
+   "repaso": "Pídeselo al agente"
+  }
+ ],
+ "leccion4": [
+  {
+   "p": "¿Cuándo usas un enum en lugar de un struct?",
+   "ops": [
+    "Cuando el dato es una de varias opciones (esto o esto)",
+    "Cuando el dato junta varios campos (esto y esto)",
+    "Cuando necesitas herencia"
+   ],
+   "ok": "Cuando el dato es una de varias opciones (esto o esto)",
+   "bien": "Correcto. Un struct junta datos; un enum es una de varias opciones, y cada una puede llevar datos.",
+   "mal": "No. Rust no tiene herencia. Mira la tabla: una pieza es «esto y esto» y la otra «esto o esto».",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Un método solo mira los datos del producto, sin cambiarlos. ¿Cómo recibe self?",
+   "ops": [
+    "&mut self",
+    "&self",
+    "self"
+   ],
+   "ok": "&self",
+   "bien": "Correcto. &self presta para leer, como en la lección 3.",
+   "mal": "No. Uno presta para cambiar y otro se queda con el valor. Busca el que solo mira.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Por qué hay que tener cuidado con el caso _ => en un match?",
+   "ops": [
+    "Porque es más lento",
+    "Porque no funciona con enums",
+    "Porque tapa también los casos que todavía no existen, y el compilador ya no avisa"
+   ],
+   "ok": "Porque tapa también los casos que todavía no existen, y el compilador ya no avisa",
+   "bien": "Correcto. Si mañana añades una variante, _ la atrapa y el compilador no te lleva a ese match.",
+   "mal": "No. Sí funciona con enums. Piensa qué pasa cuando añadas un estado nuevo dentro de seis meses.",
+   "repaso": "El error típico"
+  }
+ ],
+ "leccion5": [
+  {
+   "p": "¿Qué tipo usas para algo que puede fallar?",
+   "ops": [
+    "Result<T, E>",
+    "Option<T>"
+   ],
+   "ok": "Result<T, E>",
+   "bien": "Correcto. Result es Ok(valor) o Err(error). Option es para algo que puede no estar.",
+   "mal": "No. Mira la tabla: uno es para algo que puede no estar y otro para algo que puede fallar.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué hace el operador ? cuando recibe un Err?",
+   "ops": [
+    "Detiene el programa",
+    "Sale de la función devolviendo ese error",
+    "Lo ignora y sigue"
+   ],
+   "ok": "Sale de la función devolviendo ese error",
+   "bien": "Correcto. Si es Ok, saca el valor; si es Err, sale de la función con ese error.",
+   "mal": "No. Detener el programa es lo que hace otra cosa. Repasa la frase en negrita.",
+   "repaso": "El operador"
+  },
+  {
+   "p": "Tienes un Option y necesitas un Result. ¿Qué usas?",
+   "ops": [
+    ".ok()",
+    ".unwrap_or(valor)",
+    ".ok_or(error)"
+   ],
+   "ok": ".ok_or(error)",
+   "bien": "Correcto. ok_or convierte el None en el error que le das.",
+   "mal": "No. Uno hace lo contrario y otro da un valor por defecto. Mira la tabla.",
+   "repaso": "Las herramientas de cada día"
+  }
+ ],
+ "leccion5-2": [
+  {
+   "p": "¿Dónde está bien usar unwrap() en este curso?",
+   "ops": [
+    "En las pruebas",
+    "En los manejadores de un servidor",
+    "En cualquier sitio"
+   ],
+   "ok": "En las pruebas",
+   "bien": "Correcto. En una prueba, si algo falla, queremos que se detenga. En el código normal se usa ?, match, unwrap_or u ok_or.",
+   "mal": "No. En un servidor, un panic es un error 500 o una conexión cortada. Repasa las reglas.",
+   "repaso": "unwrap() y expect()"
+  },
+  {
+   "p": "Pones ? dentro de fn main() y no compila. ¿Cuál es el arreglo?",
+   "ops": [
+    "Quitar el ?",
+    "Cambiar la firma para que devuelva Result",
+    "Añadir unwrap()"
+   ],
+   "ok": "Cambiar la firma para que devuelva Result",
+   "bien": "Correcto. ? necesita a quién devolverle el error. Se cambia la firma, no se quita el ?.",
+   "mal": "No. La lección dice que el arreglo no es quitar el ?. Lee qué necesita el ?.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "El agente usó un String como tipo de error. ¿Por qué pedirle un enum?",
+   "ops": [
+    "Porque un String no compila como error",
+    "Porque un enum ocupa menos memoria",
+    "Porque con un String quien llama no puede distinguir los casos"
+   ],
+   "ok": "Porque con un String quien llama no puede distinguir los casos",
+   "bien": "Correcto. Funciona, pero con un enum quien llama puede tratar cada error por separado.",
+   "mal": "No. Un String sí funciona. Piensa en quien llama y quiere saber qué salió mal.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion6": [
+  {
+   "p": "¿A qué se parece un trait?",
+   "ops": [
+    "A una interfaz: una lista de métodos que un tipo promete tener",
+    "A una clase con herencia",
+    "A una variable global"
+   ],
+   "ok": "A una interfaz: una lista de métodos que un tipo promete tener",
+   "bien": "Correcto. Debug, Clone y PartialEq son traits, y #[derive] escribe el impl por ti.",
+   "mal": "No. Rust no tiene herencia. Repasa la primera frase de la sección.",
+   "repaso": "Qué es un trait"
+  },
+  {
+   "p": "¿Cómo se lee fn describir_todos<T: Describir>(cosas: &[T])?",
+   "ops": [
+    "Solo para un tipo llamado Describir",
+    "Para cualquier tipo T que cumpla Describir",
+    "T es un texto"
+   ],
+   "ok": "Para cualquier tipo T que cumpla Describir",
+   "bien": "Correcto. Entre < > se nombra el tipo y se dice qué debe cumplir.",
+   "mal": "No. T no es un tipo concreto. Repasa qué significa lo que va entre < >.",
+   "repaso": "Qué es un genérico"
+  },
+  {
+   "p": "En un servidor, ¿por qué usar lista.get(10) y no lista[10]?",
+   "ops": [
+    "get es más corto de escribir",
+    "lista[10] no compila",
+    "get devuelve un Option; lista[10] detiene el programa si no existe"
+   ],
+   "ok": "get devuelve un Option; lista[10] detiene el programa si no existe",
+   "bien": "Correcto. Con get decides qué hacer si no está; con el índice hay panic.",
+   "mal": "No. lista[10] sí compila. Piensa en qué pasa si la lista tiene solo cuatro elementos.",
+   "repaso": "Colecciones"
+  }
+ ],
+ "leccion6-2": [
+  {
+   "p": "Recorres una lista con .into_iter(). ¿Qué pasa con la lista después?",
+   "ops": [
+    "Ya no existe: se movió",
+    "Sigue igual",
+    "Sigue, pero cambiada"
+   ],
+   "ok": "Ya no existe: se movió",
+   "bien": "Correcto. into_iter entrega los valores enteros. Para solo leer se usa .iter().",
+   "mal": "No. Mira la tabla de las tres formas de recorrer.",
+   "repaso": "Iteradores"
+  },
+  {
+   "p": "Escribes precios.iter().filter(...).map(...) sin nada al final. ¿Qué hace?",
+   "ops": [
+    "Recorre la lista y guarda el resultado",
+    "Nada, hasta que algo lo consume (collect, sum, un for)",
+    "Da un error de compilación"
+   ],
+   "ok": "Nada, hasta que algo lo consume (collect, sum, un for)",
+   "bien": "Correcto. Los iteradores no hacen nada hasta que algo los consume.",
+   "mal": "No. Repasa la diferencia con array_map o las listas por comprensión.",
+   "repaso": "Iteradores"
+  },
+  {
+   "p": "Te sale un E0277: «Punto doesn't implement Debug». ¿Qué dos cosas buscas en el mensaje?",
+   "ops": [
+    "El archivo y la línea",
+    "El número de versión y la fecha",
+    "Qué tipo y qué trait"
+   ],
+   "ok": "Qué tipo y qué trait",
+   "bien": "Correcto. E0277 siempre dice «este tipo no cumple este trait». Aquí: Punto y Debug.",
+   "mal": "No. Repasa qué dice siempre el error E0277.",
+   "repaso": "El error típico"
+  }
+ ],
+ "leccion7": [
+  {
+   "p": "Llamas a una función async sin poner .await. ¿Qué pasa?",
+   "ops": [
+    "No hace nada: devuelve un futuro",
+    "Se ejecuta en otro hilo",
+    "Da un panic"
+   ],
+   "ok": "No hace nada: devuelve un futuro",
+   "bien": "Correcto. El futuro empieza a trabajar cuando le pones .await.",
+   "mal": "No. Repasa la segunda diferencia con JavaScript y Python.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "preparar café tarda 200 ms y preparar pan 300 ms. Con tokio::join! los dos, ¿cuánto se tarda?",
+   "ops": [
+    "500 ms",
+    "300 ms"
+   ],
+   "ok": "300 ms",
+   "bien": "Correcto. join! los espera a la vez, así que tarda lo que tarda el más lento. Uno tras otro serían 500 ms.",
+   "mal": "No. Mira los comentarios del ejemplo: uno tras otro y los dos a la vez no tardan lo mismo.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Qué pasa si usas std::thread::sleep dentro de una función async del servidor?",
+   "ops": [
+    "Da un error de compilación",
+    "Nada: es igual que tokio::time::sleep",
+    "Ese hilo deja de atender a los demás y el servidor se vuelve lento"
+   ],
+   "ok": "Ese hilo deja de atender a los demás y el servidor se vuelve lento",
+   "bien": "Correcto. No da error: el servidor se vuelve lento. Se usa tokio::time::sleep(...).await.",
+   "mal": "No. El compilador no avisa. Repasa la regla «no bloquees el hilo».",
+   "repaso": "Dos reglas"
+  }
+ ],
+ "leccion7-2": [
+  {
+   "p": "Olvidas el .await y además no usas el valor. ¿Qué pasa?",
+   "ops": [
+    "Solo sale un aviso, y la tarea nunca se ejecuta",
+    "Sale un error de compilación",
+    "La tarea se ejecuta igual"
+   ],
+   "ok": "Solo sale un aviso, y la tarea nunca se ejecuta",
+   "bien": "Correcto. Por eso la lección dice: no dejes pasar los avisos.",
+   "mal": "No. Repasa el primer error: qué pasa si no usas el valor para nada.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "Sale «future cannot be sent between threads safely» por un MutexGuard. ¿Cómo se arregla?",
+   "ops": [
+    "Añadiendo unwrap()",
+    "Soltando el candado antes del .await, o usando el Mutex de Tokio",
+    "Quitando async de la función"
+   ],
+   "ok": "Soltando el candado antes del .await, o usando el Mutex de Tokio",
+   "bien": "Correcto. El candado de std sigue tomado al llegar a un .await. Hay que soltarlo antes, o usar el de Tokio.",
+   "mal": "No. Lee la nota del error: dice qué valor sigue vivo al llegar a un .await.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "En el código del agente ves un .await dentro de un bucle. ¿Qué le preguntas?",
+   "ops": [
+    "Si debería usar std::thread::sleep",
+    "Nada: siempre está bien",
+    "Si es a propósito, o si las tareas podían ir a la vez"
+   ],
+   "ok": "Si es a propósito, o si las tareas podían ir a la vez",
+   "bien": "Correcto. En fila tardan la suma de todas; a la vez, solo lo que tarda la más lenta.",
+   "mal": "No. std::thread::sleep bloquea el hilo. Piensa en el café y el pan.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion8": [
+  {
+   "p": "En Axum, ¿qué es un manejador?",
+   "ops": [
+    "Una función async normal que atiende un pedido",
+    "Un controlador con anotaciones",
+    "La tabla de rutas"
+   ],
+   "ok": "Una función async normal que atiende un pedido",
+   "bien": "Correcto. En Axum no hay controladores ni anotaciones: son funciones y tipos.",
+   "mal": "No. La tabla de rutas es el Router. Mira la tabla de las cuatro ideas.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Cómo se escribe un parámetro de ruta en axum 0.8?",
+   "ops": [
+    "/tareas/:id",
+    "/tareas/{id}"
+   ],
+   "ok": "/tareas/{id}",
+   "bien": "Correcto. Si ves /tareas/:id, es código de una versión anterior.",
+   "mal": "No. La lección avisa al principio que una de las dos formas es de versiones anteriores.",
+   "repaso": "Rutas"
+  },
+  {
+   "p": "¿Qué extractor va siempre el último, y por qué?",
+   "ops": [
+    "Path, porque la ruta llega al final",
+    "State, porque es el más grande",
+    "Json, porque el cuerpo del pedido se puede leer una sola vez"
+   ],
+   "ok": "Json, porque el cuerpo del pedido se puede leer una sola vez",
+   "bien": "Correcto. Json lee el cuerpo, y el cuerpo se lee una sola vez.",
+   "mal": "No. Repasa la regla de orden en negrita.",
+   "repaso": "Extractores"
+  }
+ ],
+ "leccion8-2": [
+  {
+   "p": "Quieres responder con el código 201 y la tarea en JSON. ¿Qué devuelve el manejador?",
+   "ops": [
+    "(StatusCode::CREATED, Json(tarea))",
+    "Json(tarea)",
+    "StatusCode::CREATED"
+   ],
+   "ok": "(StatusCode::CREATED, Json(tarea))",
+   "bien": "Correcto. La tupla lleva el código y el cuerpo. Json solo daría 200; StatusCode solo, sin cuerpo.",
+   "mal": "No. Mira la tabla: uno da código 200 y otro no lleva cuerpo.",
+   "repaso": "Respuestas"
+  },
+  {
+   "p": "¿Qué hace clonar un Arc?",
+   "ops": [
+    "Copia todos los datos",
+    "Copia un puntero y suma uno a un contador; no copia los datos",
+    "Toma el candado"
+   ],
+   "ok": "Copia un puntero y suma uno a un contador; no copia los datos",
+   "bien": "Correcto. Por eso clonar el Estado es barato: solo copia el Arc.",
+   "mal": "No. El candado es cosa del Mutex. Mira la tabla de las piezas.",
+   "repaso": "Estado compartido"
+  },
+  {
+   "p": "Sale «Handler<_, _> is not satisfied». ¿Cuál es la causa más frecuente?",
+   "ops": [
+    "El puerto está ocupado",
+    "Falta un unwrap()",
+    "Json no está el último entre los parámetros"
+   ],
+   "ok": "Json no está el último entre los parámetros",
+   "bien": "Correcto. Es la primera de las cinco causas. #[axum::debug_handler] da un mensaje más claro.",
+   "mal": "No. El puerto ocupado es un error al arrancar, no del compilador. Repasa la lista de causas.",
+   "repaso": "El error típico"
+  }
+ ],
+ "leccion8-3": [
+  {
+   "p": "¿Por qué conviene nombrar la versión, axum 0.8, en el pedido al agente?",
+   "ops": [
+    "Evita que el agente use la sintaxis antigua",
+    "Hace que compile más rápido",
+    "cargo lo exige"
+   ],
+   "ok": "Evita que el agente use la sintaxis antigua",
+   "bien": "Correcto. Sin la versión, el agente puede escribir rutas o arranques de versiones anteriores.",
+   "mal": "No. No tiene que ver con la velocidad. Lee la última frase de la sección.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "En el código del agente ves /:id o axum::Server::bind. ¿Qué significa?",
+   "ops": [
+    "Es el estilo correcto de axum 0.8",
+    "Es código de versiones anteriores de axum",
+    "Es un detalle sin importancia"
+   ],
+   "ok": "Es código de versiones anteriores de axum",
+   "bien": "Correcto. En axum 0.8 las rutas usan {id} y se arranca con axum::serve.",
+   "mal": "No. Repasa el punto «Versión» de la lista.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Qué no debe pasar mientras un candado está tomado?",
+   "ops": [
+    "Leer un número de la lista",
+    "Devolver un valor",
+    "Una llamada lenta, como a la red o a la base de datos"
+   ],
+   "ok": "Una llamada lenta, como a la red o a la base de datos",
+   "bien": "Correcto. Mientras tanto, los demás pedidos esperan. El candado se suelta pronto.",
+   "mal": "No. Leer algo rápido está bien. Piensa en qué hace esperar a todos los demás.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion9": [
+  {
+   "p": "¿Qué logra escribir impl IntoResponse for ErrorApi?",
+   "ops": [
+    "Que tu error sepa convertirse en una respuesta HTTP",
+    "Que los errores se ignoren",
+    "Que el servidor se reinicie solo"
+   ],
+   "ok": "Que tu error sepa convertirse en una respuesta HTTP",
+   "bien": "Correcto. Así los manejadores pueden devolver Result y usar ?.",
+   "mal": "No. Repasa qué pide Axum a todo lo que sale de un manejador.",
+   "repaso": "Un tipo de error"
+  },
+  {
+   "p": "El JSON llega bien escrito, pero el título viene vacío. ¿Qué código corresponde?",
+   "ops": [
+    "400",
+    "422",
+    "500"
+   ],
+   "ok": "422",
+   "bien": "Correcto. 422: el JSON se entiende, pero los datos no valen.",
+   "mal": "No. El pedido no está mal formado, y no falló nada nuestro. Mira la tabla.",
+   "repaso": "Qué código"
+  },
+  {
+   "p": "Falla la base de datos dentro de un manejador. ¿Qué recibe el cliente?",
+   "ops": [
+    "El error completo, con nombres de tablas",
+    "Nada: se corta la conexión",
+    "Un 500 con un mensaje general; el detalle va al registro"
+   ],
+   "ok": "Un 500 con un mensaje general; el detalle va al registro",
+   "bien": "Correcto. Al cliente, poco; al registro, todo.",
+   "mal": "No. El detalle interno no se envía al cliente. Repasa las dos reglas.",
+   "repaso": "Errores de dentro"
+  }
+ ],
+ "leccion9-2": [
+  {
+   "p": "¿Por qué se puede probar la API sin abrir un puerto?",
+   "ops": [
+    "Porque un Router se puede llamar directamente con un pedido",
+    "Porque las pruebas usan curl",
+    "Porque Tokio abre el puerto solo"
+   ],
+   "ok": "Porque un Router se puede llamar directamente con un pedido",
+   "bien": "Correcto. La aplicación se arma en app() y se le pasa el pedido con oneshot.",
+   "mal": "No. curl es para probar a mano. Repasa las tres cosas que facilitan las pruebas.",
+   "repaso": "Pruebas"
+  },
+  {
+   "p": "Una prueba falla con left: 405 y right: 204. ¿Qué significa?",
+   "ops": [
+    "La tarea no existe",
+    "La ruta existe pero no acepta ese método: falta añadir .delete(...)",
+    "El servidor se cayó"
+   ],
+   "ok": "La ruta existe pero no acepta ese método: falta añadir .delete(...)",
+   "bien": "Correcto. left es lo que respondió tu API; 405 es «método no permitido».",
+   "mal": "No. «No existe» sería un 404. Repasa qué es left y qué es right.",
+   "repaso": "El error típico"
+  },
+  {
+   "p": "¿Cómo compruebas que una prueba nueva sirve de verdad?",
+   "ops": [
+    "La ejecutas dos veces",
+    "Lees su nombre",
+    "Rompes el código a propósito y miras si la prueba falla"
+   ],
+   "ok": "Rompes el código a propósito y miras si la prueba falla",
+   "bien": "Correcto. Si rompes el código y ninguna prueba falla, la prueba no sirve.",
+   "mal": "No. Repasa la pregunta en negrita: «¿La prueba prueba algo?».",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion10": [
+  {
+   "p": "¿Por qué los datos van siempre con .bind() y nunca con format! dentro del SQL?",
+   "ops": [
+    "Para evitar la inyección de SQL",
+    "Porque format! es más lento",
+    "Porque .bind() comprueba el SQL al compilar"
+   ],
+   "ok": "Para evitar la inyección de SQL",
+   "bien": "Correcto. Con bind, el dato viaja aparte del texto del SQL.",
+   "mal": "No. Las que comprueban al compilar son las macros query!. Repasa la primera idea.",
+   "repaso": "Tres ideas"
+  },
+  {
+   "p": "¿Hace falta poner el pool de sqlx dentro de un Mutex?",
+   "ops": [
+    "No: el pool ya se puede clonar y compartir",
+    "Sí, igual que la lista de la lección 8"
+   ],
+   "ok": "No: el pool ya se puede clonar y compartir",
+   "bien": "Correcto. El pool sustituye al Arc<Mutex<…>> de la lección 8.",
+   "mal": "No. Repasa la segunda idea que no cambia.",
+   "repaso": "Tres ideas"
+  },
+  {
+   "p": "Escribes mal una columna en un sqlx::query. ¿Cuándo aparece el error?",
+   "ops": [
+    "Al compilar",
+    "Al ejecutar; por eso hacen falta pruebas"
+   ],
+   "ok": "Al ejecutar; por eso hacen falta pruebas",
+   "bien": "Correcto. Con sqlx::query el SQL es un texto: sus errores salen al ejecutar.",
+   "mal": "No. Con sqlx::query, el SQL es solo un texto para el compilador.",
+   "repaso": "El error típico"
+  }
+ ],
+ "leccion10-2": [
+  {
+   "p": "Compilas con cargo build --release en Windows. ¿Ese binario corre en un servidor Linux?",
+   "ops": [
+    "No: es para un sistema y un procesador; lo simple es compilar dentro de Docker",
+    "Sí: el binario sirve en cualquier sistema"
+   ],
+   "ok": "No: es para un sistema y un procesador; lo simple es compilar dentro de Docker",
+   "bien": "Correcto. Compilado en Windows no corre en Linux.",
+   "mal": "No. Repasa los dos cuidados del binario único.",
+   "repaso": "Binario único"
+  },
+  {
+   "p": "Arrancas el contenedor y el navegador no conecta. ¿Cuál es la causa más común?",
+   "ops": [
+    "Falta instalar Rust en el contenedor",
+    "El servidor escucha en 127.0.0.1 y dentro del contenedor tiene que ser 0.0.0.0",
+    "La imagen es demasiado pequeña"
+   ],
+   "ok": "El servidor escucha en 127.0.0.1 y dentro del contenedor tiene que ser 0.0.0.0",
+   "bien": "Correcto. Por eso la dirección se lee del entorno y no se escribe fija.",
+   "mal": "No. En el servidor no hace falta Rust. Piensa en qué dirección escucha el servidor.",
+   "repaso": "Configuración por entorno"
+  },
+  {
+   "p": "¿Por qué la imagen Docker se construye en dos etapas?",
+   "ops": [
+    "Para compilar dos veces y estar seguro",
+    "Porque Docker lo exige",
+    "Para que la imagen final tenga solo el binario, sin compilador ni código fuente"
+   ],
+   "ok": "Para que la imagen final tenga solo el binario, sin compilador ni código fuente",
+   "bien": "Correcto. La primera etapa compila; la segunda, pequeña, solo recibe el binario.",
+   "mal": "No. Repasa la idea de la imagen grande y la imagen pequeña.",
+   "repaso": "Imagen Docker"
+  }
+ ],
+ "leccion10-3": [
+  {
+   "p": "¿Qué dos cosas le pides al agente en el pedido de esta lección?",
+   "ops": [
+    "Leer la documentación de la versión antes de escribir, y trabajar en pasos pequeños",
+    "Escribirlo todo de una vez, sin pruebas",
+    "Usar la versión más nueva que recuerde"
+   ],
+   "ok": "Leer la documentación de la versión antes de escribir, y trabajar en pasos pequeños",
+   "bien": "Correcto. Así evita escribir de memoria y cada paso se puede revisar.",
+   "mal": "No. Lee la frase que sigue al pedido: «Fíjate en dos cosas».",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "Revisas el SQL que escribió el agente. ¿Qué buscas?",
+   "ops": [
+    "Comentarios en inglés",
+    "format! cerca de un SELECT, INSERT, UPDATE o DELETE",
+    "Líneas demasiado largas"
+   ],
+   "ok": "format! cerca de un SELECT, INSERT, UPDATE o DELETE",
+   "bien": "Correcto. Todos los datos deben entrar con .bind().",
+   "mal": "No. Repasa el punto «SQL» de la lista.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "Encuentras una contraseña escrita en el Dockerfile. ¿Está bien?",
+   "ops": [
+    "Sí: el Dockerfile no se publica",
+    "No: no debe haber contraseñas ni claves en el código ni en el Dockerfile"
+   ],
+   "ok": "No: no debe haber contraseñas ni claves en el código ni en el Dockerfile",
+   "bien": "Correcto. Las contraseñas y claves van por entorno.",
+   "mal": "No. Repasa el punto «Secretos» de la lista.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ]
+}

@@ -81,6 +81,8 @@ let edad = edades.get("Ana");         // Option<&u32>
 
 Fíjate: `get` devuelve `Option`. `lista[10]` detiene el programa si no existe. En un servidor, usa `get`.
 
+<!-- capitulo -->
+
 ## Iteradores
 
 Un iterador entrega elementos de uno en uno. Encima se encadenan pasos, y al final algo los **consume**:

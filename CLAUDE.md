@@ -17,18 +17,22 @@ Es para quien programa en PHP, Python o JavaScript y nunca usó Rust.
 | `ejercicios/README.md` | Guía de los ejercicios. Es el comienzo de la página «Ejercicios» |
 | `generar_html.py` | Plantilla, estilos y menú; une todo en `index.html` (un solo archivo generado: no se edita a mano) |
 | `voz.js`, `narracion.js` | Narración guiada (atrás, pausa, adelante). Usa el audio grabado de `audio/` si existe y el texto no cambió; si no, la voz del navegador |
-| `generar_audio.py`, `audio/` | Graba la narración con edge-tts (envía el texto de las lecciones a ese servicio). Todavía no se grabó: `audio/` no existe. Caché en `.cache-voz/`, que no se sube |
+| `generar_audio.py`, `audio/` | Graba la narración con edge-tts (envía el texto de las lecciones a ese servicio). Voz `es-MX-DaliaNeural`. Si cambia un texto narrado: `python generar_audio.py` y subir `audio/` (caché en `.cache-voz/`, que no se sube) |
 | `musica.js`, `musica/` | Música opcional: pistas libres (CC BY 4.0, ver `musica/CREDITOS.md`), música generada o YouTube |
 | `estudio.js` | Temporizador de estudio (botón «Estudiar»): bloques de 25, 30 o 45 minutos |
+| `capitulos.py`, `capitulos.js`, `examenes.json` | Capítulos de unos 4 minutos: cada lección se parte donde tenga `<!-- capitulo -->` (`leccion3`, `leccion3-2`…). Cada capítulo lleva arriba «Escuchar el capítulo» y «Música de fondo», y al final el examen de `examenes.json` (3 preguntas con `repaso`: título de la parte que lo explica). El siguiente capítulo no se abre hasta acertarlas todas. `capitulos.js` es el mismo archivo en todos los cursos |
 
 ## Reglas
 
+- Capítulos: si uno pasa de 5 minutos narrado (lo dice `generar_audio.py`), agregar una marca `<!-- capitulo -->`
+  antes de un `##` y escribir el examen del capítulo nuevo en `examenes.json`. Cada `repaso` debe ser el comienzo
+  de un título de ese capítulo. Probar en Chrome sin ventana: candado, repaso al fallar, desbloqueo y audio grabado.
 - Después de cambiar un `.md` o algo de `ejercicios/`: `python generar_html.py` y subir también `index.html`
   (`pip install -r requirements.txt` la primera vez). Añadir una página: agregarla a `PAGINAS`.
 - La página viene de la misma plantilla que otros cursos (mismos guiones). Las claves de guardado del navegador
-  empiezan con `rust-` (`rust-curso`, `rust-voz`, `rust-musica`, `rust-volumen`, `rust-estudio`): no cambiarlas, o se pierde el avance de quien estudia.
+  empiezan con `rust-` (`rust-curso`, `rust-voz`, `rust-musica`, `rust-volumen`, `rust-estudio`, `rust-capitulos`): no cambiarlas, o se pierde el avance de quien estudia.
 - Probar la página con Chrome sin ventana (`--headless=new --dump-dom`), en celular y en modo oscuro.
-- No ejecutar `generar_audio.py` sin pedirlo: envía el texto a un servicio externo.
+- `generar_audio.py` envía el texto a un servicio externo: ejecutarlo solo cuando cambie un texto narrado.
 - Solo música con licencia libre en `musica/`.
 - `target/` no se sube (está en `.gitignore`).
 
@@ -64,4 +68,3 @@ Si cambia el tiempo de una lección, cambiar las dos tablas, la línea «Tiempo�
   que las pruebas se pueden pasar.
 - Los mensajes de error citados en las lecciones se escribieron de memoria: compararlos con los de la versión actual del compilador.
 - Lección 10: el ejemplo de sqlx con SQLite y las etiquetas de las imágenes de Docker están sin confirmar.
-- Grabar la narración (`generar_audio.py`) si se quiere audio con el celular bloqueado.

@@ -80,6 +80,8 @@ while n < 3 {
 
 La condición del `if` no lleva paréntesis y **tiene que ser un `bool`**. `if lista` o `if numero` no compilan.
 
+<!-- capitulo -->
+
 ## El error típico del compilador
 
 **Uno: cambiar algo que no es `mut`.**

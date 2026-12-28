@@ -90,6 +90,8 @@ fn leer_cantidad(texto: &str) -> Result<u32, ErrorPedido> {
 | `Result<T, E>` | Un `Option`, sin el error | `.ok()` |
 | Cualquiera | Salir si falla | `?` |
 
+<!-- capitulo -->
+
 ## `unwrap()` y `expect()`
 
 `unwrap()` dice: «dame el valor; si no está, **detén el programa**». Eso se llama *panic*.

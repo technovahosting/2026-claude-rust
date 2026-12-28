@@ -91,6 +91,8 @@ Pasaste a `.bind()` un tipo que sqlx no sabe guardar. Otra vez `E0277`: busca qu
 Y uno que no es del compilador: al ejecutar, un error de «tabla no encontrada» o de columna mal escrita.
 Con `sqlx::query` el SQL es un texto: sus errores salen **al ejecutar**, no al compilar. Por eso hacen falta pruebas.
 
+<!-- capitulo -->
+
 ## Parte 2: despliegue
 
 ### Binario único
@@ -185,6 +187,8 @@ Cambiaste `Cargo.toml` y no se actualizó `Cargo.lock`. Ejecuta `cargo check` en
 
 Al arrancar el contenedor, si el navegador no conecta: casi siempre el servidor escucha en `127.0.0.1` dentro del contenedor.
 Tiene que ser `0.0.0.0`.
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

@@ -83,6 +83,8 @@ y las tuplas hechas solo de esos tipos. Se dice que son `Copy`.
 `.clone()` hace una copia completa a propósito. Es correcto cuando de verdad necesitas dos datos independientes.
 Es un parche cuando lo pones solo para que el compilador se calle.
 
+<!-- capitulo -->
+
 ## Parte 3: prestar para leer (`&`)
 
 ```rust
@@ -209,6 +211,8 @@ La firma corregida dice: «el resultado vale mientras valgan `a` y `b`». No cam
 
 En este curso casi no escribirás vidas. Con una función y un solo parámetro prestado, el compilador las deduce.
 Si te ves poniendo `'a` en muchos sitios, para: casi siempre hay un diseño más simple, con datos propios.
+
+<!-- capitulo -->
 
 ## Resumen de firmas
 

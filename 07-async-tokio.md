@@ -78,6 +78,8 @@ Si bloqueas, ese hilo deja de atender a todos los demás. No da error: el servid
 Hay dos `Mutex`: el de `std::sync` y el de `tokio::sync`. Regla simple para este curso:
 si vas a hacer `.await` con el candado tomado, usa el de Tokio. Y en todo caso, suéltalo pronto.
 
+<!-- capitulo -->
+
 ## El error típico del compilador
 
 **Uno: olvidar el `.await`.**

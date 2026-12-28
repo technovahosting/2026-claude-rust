@@ -122,6 +122,8 @@ async fn crear(Json(nueva): Json<NuevaTarea>) -> Json<Tarea> {
 Si el JSON llega sin `titulo`, o con un número en su lugar, Axum rechaza el pedido antes de llamar a tu función.
 Un campo que puede faltar se declara `Option<String>`.
 
+<!-- capitulo -->
+
 ## Respuestas
 
 Un manejador puede devolver, entre otras cosas:
@@ -208,6 +210,8 @@ Error: Os { code: 98, kind: AddrInUse, message: "Address already in use" }
 ```
 
 El puerto está ocupado: hay otra copia del servidor corriendo. El número del código cambia según el sistema.
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

@@ -91,6 +91,8 @@ fn main() {
 
 La carpeta `target/` es donde cargo deja lo compilado. Pesa mucho y no se sube a git.
 
+<!-- capitulo -->
+
 ## El error típico del compilador
 
 Borra el punto y coma final o escribe mal un nombre. Por ejemplo:
