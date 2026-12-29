@@ -75,6 +75,13 @@ fn describir(pedido: &Pedido) -> String {
 La ventaja frente a un texto como `"pendiente"` o un número de estado: no existe un estado mal escrito,
 y un pedido pendiente **no puede** tener guía. Los estados imposibles no se pueden construir.
 
+Un detalle del ejemplo: el precio se guarda en **centavos**, como entero, y no como `f64`. Los decimales de la computadora
+no representan exactamente cantidades como 0,1, y en dinero esos restos se acumulan. Con enteros, cada suma es exacta.
+
+Y otro: `rebajar` resta sin mirar. Si la rebaja es mayor que el precio, un `u32` no puede quedar negativo,
+y en modo de desarrollo el programa se detiene. Una versión más cuidadosa usaría `checked_sub`, que devuelve un `Option`.
+Lo verás en la lección 5.
+
 ## El error típico del compilador
 
 Añade una variante y olvida un caso:

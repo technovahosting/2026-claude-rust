@@ -14,6 +14,10 @@ Rust no tiene `null` ni excepciones. Tiene dos enums de la biblioteca estándar:
 La diferencia con otros lenguajes: **está en el tipo**. Una función que devuelve `Option<u32>` no devuelve un número:
 devuelve «quizá un número». No puedes usarlo sin decidir qué haces si no está. El compilador no te deja olvidarlo.
 
+Piensa en un `Option` como una caja cerrada: puede tener algo dentro o estar vacía, y para saberlo tienes que abrirla.
+En otros lenguajes, una variable que dice ser un usuario puede valer `null` sin aviso, y el programa se cae lejos
+de donde nació el problema. En Rust, si un dato puede faltar, el tipo lo dice, y quien lo usa tiene que abrir la caja.
+
 ## Ejemplo mínimo
 
 ```rust
@@ -35,11 +39,17 @@ if let Some(precio) = buscar_precio("pan") {
 }
 ```
 
+`if let` es un `match` de un solo caso: si el valor encaja con el patrón, entra; si no, sigue de largo.
+
 `Result` es igual, con un error dentro:
 
 ```rust
 let numero: Result<u32, std::num::ParseIntError> = "42".parse::<u32>();
 ```
+
+`parse` devuelve un `Result` porque el texto puede no ser un número: `"hola".parse::<u32>()` da `Err`.
+La parte `::<u32>` le dice a `parse` qué tipo quieres obtener; por su forma la llaman *turbofish*.
+También vale escribir el tipo solo en la variable y dejar que el compilador lo deduzca.
 
 ## El operador `?`
 
@@ -57,6 +67,10 @@ fn sumar_textos(a: &str, b: &str) -> Result<u32, ParseIntError> {
 
 Se parece a una excepción que sube, con una diferencia grande: se ve en el código (cada `?`) y se ve en la firma (`Result`).
 `?` también sirve con `Option`, en funciones que devuelven `Option`.
+
+Lee cada `?` como una salida posible. En `sumar_textos` hay dos: si `a` no es un número, la función termina
+en la primera línea y `b` ni se mira. Así el camino feliz se lee de corrido, de arriba abajo,
+y los errores suben solos a quien llamó, que decide qué hacer con ellos.
 
 ## Tu propio tipo de error
 
@@ -79,6 +93,11 @@ fn leer_cantidad(texto: &str) -> Result<u32, ErrorPedido> {
 
 `map_err` cambia el error de un tipo a otro. `|_| ...` es una función anónima (una *closure*) que no usa su parámetro.
 
+¿Por qué un enum y no un texto? Con `Result<u32, String>`, quien llama recibe una frase y solo puede mostrarla.
+Con un enum, puede decidir: una cantidad inválida se le vuelve a pedir al usuario; un código desconocido se busca en otra lista.
+Además, el `match` sobre el error obliga a tratar cada caso, y si mañana agregas una variante,
+el compilador te lleva a cada lugar que hay que revisar.
+
 ## Las herramientas de cada día
 
 | Tengo | Quiero | Uso |
@@ -89,6 +108,10 @@ fn leer_cantidad(texto: &str) -> Result<u32, ErrorPedido> {
 | `Result<T, E>` | Cambiar el tipo del error | `.map_err(\|e\| ...)` |
 | `Result<T, E>` | Un `Option`, sin el error | `.ok()` |
 | Cualquiera | Salir si falla | `?` |
+
+No hace falta memorizar la tabla. Lo importante es la idea: casi siempre hay un método que hace en una línea
+lo que harías con un `match`. Si escribes un `match` que solo transforma o reemplaza un valor, pregunta si hay
+un método para eso. Clippy suele avisarte cuando lo encuentra.
 
 <!-- capitulo -->
 
@@ -103,6 +126,13 @@ Reglas de este curso:
 - En el **código normal**, no. Se usa `?`, `match`, `unwrap_or` o `ok_or`.
 - Hay una excepción honesta: algo que no puede fallar por construcción. Entonces se usa `expect("por qué no puede fallar")`,
   con el motivo escrito.
+
+La diferencia entre los dos es el mensaje. `unwrap()` sobre un `None` dice algo genérico,
+«called `Option::unwrap()` on a `None` value», y te deja adivinando. `expect("la configuración ya se validó al arrancar")`
+dice qué suposición se rompió: si alguna vez se cae, el mensaje te lleva directo al motivo.
+
+Un panic no es lo mismo que un error. Un `Err` es algo que puede pasar y que el programa sabe manejar:
+un dato mal escrito, un archivo que no está. Un panic es un fallo del programa: algo que, según quien lo escribió, no debía pasar nunca.
 
 ## El error típico del compilador
 
@@ -146,6 +176,10 @@ error[E0277]: `?` couldn't convert the error to `ErrorPedido`
 La función promete `ErrorPedido` y le llega un `ParseIntError`. Se arregla con `map_err`.
 Más adelante verás otra forma: implementar `From` para que `?` convierta solo.
 
+Fíjate en lo que tienen en común los tres errores: el compilador te obliga a decidir qué pasa cuando algo falta o falla.
+Parece trabajo extra, y al principio lo es. A cambio, cuando el programa compila, ya pensaste en cada caso.
+En PHP o JavaScript ese caso aparece el día que lo encuentra un usuario.
+
 ## Pídeselo al agente
 
 > Escribe una función que reciba un texto como "12:30" y devuelva los minutos desde medianoche.
@@ -160,6 +194,10 @@ Más adelante verás otra forma: implementar `From` para que `?` convierta solo.
 - ¿El error es un `String`? Funciona, pero quien llama no puede distinguir casos. Pide un enum.
 - ¿Hay una prueba por cada variante del error? Si falta una, pídela.
 - ¿Usó bibliotecas como `anyhow` o `thiserror`? Son buenas y muy usadas. En este curso se aprende primero sin ellas.
+
+Un truco para revisar rápido: busca con el editor el texto `unwrap` en toda la carpeta `src`. Cada resultado fuera de las pruebas
+merece una pregunta. Lo mismo con `.ok()`: convierte un error en `None`, y el motivo del fallo se pierde para siempre.
+A veces es justo lo que se quiere, por ejemplo cuando solo importa si algo funcionó; pero tiene que ser una decisión, no un descuido.
 
 ## Práctica
 

@@ -272,7 +272,7 @@ el agente escribe parte del código y el compilador de Rust los vigila a los dos
 <h2>Leerlo como página</h2>
 <p>Abre <code>index.html</code> en el navegador: tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
 música de fondo opcional, un temporizador de estudio y casillas de progreso. Funciona sin internet.</p>
-<p>Cada lección está partida en <strong>capítulos de unos 4 minutos</strong>. Al final de cada capítulo hay un examen de tres
+<p>Cada lección está partida en <strong>capítulos de unos 5 minutos</strong>. Al final de cada capítulo hay un examen de tres
 preguntas: el capítulo siguiente se abre cuando las aciertas todas. Si fallas, un botón te lleva a la parte que lo explica.</p>
 <h2>Por qué aprender Rust ahora</h2>
 <ul>
@@ -788,7 +788,7 @@ Si tienes menos tiempo, alarga el curso: no recortes la práctica.</p>
 </section>
 <section id="leccion1">
 <h1>1. Instalar Rust y cargo</h1>
-<p class="cap-info">Capítulo 1 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 1 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas (1 de lectura, 2 de práctica). <strong>Sale:</strong> Rust instalado, un programa que corre y las reglas para tu agente.</p>
@@ -818,6 +818,10 @@ Si tienes menos tiempo, alarga el curso: no recortes la práctica.</p>
 </table></div>
 <p>Si vienes de otro lenguaje: <code>cargo</code> hace lo que hacen <code>composer</code>, <code>pip</code> o <code>npm</code>, y además compila y prueba.
 Una biblioteca en Rust se llama <strong>crate</strong>. Se publican en crates.io.</p>
+<p>Rust es un lenguaje <strong>compilado</strong>. En PHP, Python o JavaScript, un programa lee tu código y lo ejecuta línea por línea.
+En Rust, primero el compilador revisa el programa entero y lo convierte en un ejecutable. Recién después se ejecuta.
+Esa revisión es la gran ayuda del lenguaje: muchos fallos que en otros lenguajes aparecen en producción, en Rust aparecen al compilar.
+Piensa en la revisión de los planos antes de construir una casa: tarda un poco al principio, pero evita derribar paredes después.</p>
 <h2>Instalar</h2>
 <ol>
 <li>Entra en <a target="_blank" rel="noopener" href="https://rustup.rs/">rustup.rs</a> y sigue las instrucciones de tu sistema.</li>
@@ -834,6 +838,8 @@ cargo --version
 <pre><code>rustup component add clippy rustfmt
 </code></pre>
 <p>En tu editor, instala la extensión <strong>rust-analyzer</strong>. Muestra los errores mientras escribes y los tipos de cada variable.</p>
+<p>Con rust-analyzer, el editor subraya lo que no compila antes de que ejecutes nada, y al pasar el ratón sobre una variable
+te dice su tipo. Para quien empieza, es como tener al compilador sentado al lado.</p>
 <h2>Ejemplo mínimo</h2>
 <pre><code>cargo new hola
 cd hola
@@ -903,6 +909,8 @@ un compilador nuevo entiende todas las ediciones.</p>
 </tbody>
 </table></div>
 <p>La carpeta <code>target/</code> es donde cargo deja lo compilado. Pesa mucho y no se sube a git.</p>
+<p>Un ritmo que funciona: escribes unas pocas líneas, ejecutas <code>cargo check</code>, lees lo que diga y sigues.
+No esperes a tener cien líneas para compilar. Cuantas menos líneas cambiaste, más fácil es encontrar el error.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion1" data-sigue="leccion1-2" data-titulo="1 · Instalar Rust y cargo (2/2)">
@@ -913,7 +921,7 @@ un compilador nuevo entiende todas las ediciones.</p>
 </section>
 <section id="leccion1-2">
 <h1>1. Instalar Rust y cargo <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 2 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 2 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -940,6 +948,11 @@ un compilador nuevo entiende todas las ediciones.</p>
 </ol>
 <p>Si no lo entiendes: <code>rustc --explain E0425</code> muestra la explicación larga.
 El texto exacto de los mensajes cambia un poco entre versiones. El código no cambia.</p>
+<p>Muchas veces salen varios errores juntos. Arregla <strong>siempre el primero</strong> y vuelve a compilar.
+Un solo fallo, como una llave sin cerrar, puede provocar diez mensajes más abajo que desaparecen solos al arreglar el primero.</p>
+<p>No todo lo que muestra el compilador es un error. Los mensajes que empiezan con <code>warning</code> son <strong>avisos</strong>:
+el programa compila igual, pero algo merece una mirada. Por ejemplo, una variable que nunca usas.
+No los ignores: el aviso de hoy suele ser el error de mañana. En este curso, el código está bien cuando no queda ningún aviso.</p>
 <h2>Trabajar con el agente</h2>
 <p>En este curso trabajas con Claude Code. La forma de instalarlo cambia: compruébala en su
 <a target="_blank" rel="noopener" href="https://code.claude.com/docs">documentación</a>.</p>
@@ -954,11 +967,19 @@ El agente lo lee al empezar. Este texto sirve de base:</p>
 - No añadas dependencias sin preguntar.
 - Si te pido una explicación, no cambies archivos.
 </code></pre>
+<p>Cada regla tiene un motivo. Las tres órdenes de cargo obligan al agente a probar lo que escribe, en vez de suponer que funciona.
+<code>unwrap()</code> hace que el programa se detenga si algo falla: lo verás en la lección 5.
+Un <code>clone()</code> puesto solo para que compile esconde un problema de diseño que conviene entender.
+Y la última regla evita una sorpresa común: preguntas algo y el agente, con buena intención, ya cambió tres archivos.</p>
+<p>El archivo crece contigo. Si el agente repite un error, escribe una regla nueva para que no vuelva a pasar.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Crea un programa de consola en Rust que pida un nombre por teclado y salude. Sin dependencias.
 Explica cada línea que no sea obvia para alguien que viene de Python.</p>
 </blockquote>
+<p>Fíjate en la segunda frase del pedido. Decirle al agente de qué lenguaje vienes cambia sus explicaciones:
+comparará con lo que ya conoces en vez de explicarte desde cero qué es una variable. Cuanto más contexto le das,
+más útil es la respuesta. Y si una explicación te parece demasiado larga o demasiado corta, díselo: se adapta.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>Ejecuta tú <code>cargo check</code>, <code>cargo clippy</code> y <code>cargo test</code>. No te quedes con lo que diga el agente.</li>
@@ -966,6 +987,7 @@ Explica cada línea que no sea obvia para alguien que viene de Python.</p>
 <li>¿Añadió algo a <code>[dependencies]</code>? No debía.</li>
 <li>¿Entiendes cada línea? La que no, se la preguntas. Si la respuesta no convence, mira la biblioteca estándar.</li>
 </ul>
+<p>Esta lista vuelve en todas las lecciones, cada vez un poco más larga.</p>
 <h2>Práctica</h2>
 <ol>
 <li>Crea <code>hola</code>, cambia el texto y ejecútalo.</li>
@@ -989,7 +1011,7 @@ Explica cada línea que no sea obvia para alguien que viene de Python.</p>
 </section>
 <section id="leccion2">
 <h1>2. Variables y tipos</h1>
-<p class="cap-info">Capítulo 3 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 3 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 4,5 horas (1,5 de lectura, 3 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/01-tipos</a>.</p>
@@ -1015,6 +1037,13 @@ Casi siempre el compilador lo deduce solo. A veces hay que escribirlo.</p>
     println!(&quot;{edad} {puntos} {precio} {activo} {inicial}&quot;);
 }
 </code></pre>
+<p>Una variable se puede <strong>volver a declarar</strong> con otro <code>let</code>. Se llama <em>shadowing</em> (sombra): el nombre nuevo tapa al anterior.</p>
+<pre><code class="language-rust">let texto = &quot;42&quot;;
+let texto: i32 = texto.parse().unwrap_or(0);   // mismo nombre, ahora es un número
+</code></pre>
+<p>No es lo mismo que <code>mut</code>. Con <code>mut</code> cambias el valor, pero el tipo sigue siendo el mismo.
+Con un nuevo <code>let</code> creas otra variable, que incluso puede tener otro tipo.
+Sirve para transformar un dato paso a paso sin inventar nombres como <code>texto2</code>.</p>
 <h2>Los tipos que vas a usar</h2>
 <div class="tabla"><table>
 <thead>
@@ -1082,6 +1111,10 @@ Casi siempre el compilador lo deduce solo. A veces hay que escribirlo.</p>
 </tr>
 </tbody>
 </table></div>
+<p>¿Por qué tantos enteros? Porque cada uno ocupa un tamaño fijo en memoria. Un <code>i32</code> llega hasta unos dos mil millones; un <code>u8</code>, solo hasta 255.
+Si una suma se pasa del límite, en modo de desarrollo el programa se detiene con un aviso de desbordamiento (<em>overflow</em>),
+en vez de dar un número equivocado en silencio. Cuando dudes: <code>i32</code> para números en general,
+<code>u64</code> para cantidades grandes que nunca son negativas y <code>usize</code> para posiciones en una lista.</p>
 <p>Hay <strong>dos tipos de texto</strong>. Es lo primero que sorprende. Por ahora basta esto:
 <code>"hola"</code> es un <code>&amp;str</code>. Para guardar un texto y cambiarlo se usa <code>String</code>. De <code>&amp;str</code> a <code>String</code>: <code>.to_string()</code>.
 La lección 3 explica por qué hay dos.</p>
@@ -1095,6 +1128,8 @@ La lección 3 explica por qué hay dos.</p>
 <li>La última línea <strong>sin punto y coma</strong> es el valor que se devuelve. Con punto y coma, no devuelve nada.</li>
 <li><code>return</code> existe, pero se usa solo para salir antes.</li>
 </ul>
+<p>Los nombres de funciones y variables se escriben en minúsculas, con guiones bajos: <code>calcular_total</code>, no <code>calcularTotal</code>.
+Si no lo haces, el compilador no falla, pero te muestra un aviso.</p>
 <h2><code>if</code> y bucles</h2>
 <p><code>if</code> es una expresión: da un valor.</p>
 <pre><code class="language-rust">let tamano = if edad &gt;= 18 { &quot;adulto&quot; } else { &quot;menor&quot; };
@@ -1119,7 +1154,7 @@ while n &lt; 3 {
 </section>
 <section id="leccion2-2">
 <h1>2. Variables y tipos <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 4 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 4 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1168,12 +1203,34 @@ let total = cantidad * precio;
 </code></pre>
 <p><code>()</code> se lee «nada». La función prometió un <code>i32</code> y, con el punto y coma, no devuelve nada.
 <code>E0308</code> (tipos que no coinciden) es el error que más verás. Siempre dice qué esperaba y qué encontró.</p>
+<p><strong>Cuatro: comparar enteros de tipos distintos.</strong></p>
+<pre><code class="language-rust">let edad: i32 = 20;
+let limite: i64 = 18;
+if edad &gt; limite { println!(&quot;pasa&quot;); }
+</code></pre>
+<pre><code>error[E0308]: mismatched types
+  |
+3 |     if edad &gt; limite { println!(&quot;pasa&quot;); }
+  |               ^^^^^^ expected `i32`, found `i64`
+</code></pre>
+<p>Otra vez <code>E0308</code>. Para Rust, <code>i32</code> e <code>i64</code> son tipos distintos aunque los dos sean enteros, y no se convierten solos.
+Lo más sencillo es declarar los dos con el mismo tipo. Si de verdad tienen que ser distintos, convierte el pequeño al grande:
+<code>i64::from(edad) &gt; limite</code>. Funciona porque todo <code>i32</code> cabe en un <code>i64</code>.</p>
+<p>Fíjate en lo que tienen en común los cuatro casos: el arreglo es pequeño y el compilador casi lo escribe por ti.
+Lo difícil no es arreglarlo, es <strong>entender por qué</strong> falló. Antes de aceptar la ayuda, di en voz alta qué esperaba
+el compilador y qué encontró. Si no puedes decirlo, todavía no lo entendiste.</p>
+<p>Cuando le pases un error al agente, pásale el mensaje <strong>entero</strong>, desde <code>error[...]</code> hasta la última línea.
+Con solo la primera línea pierde el dibujo con el lugar exacto y la ayuda, y responde a ciegas.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>En ejercicios/01-tipos, no resuelvas nada. Explícame el reto 5 con un ejemplo distinto
 y dime qué significa <code>&amp;'static str</code> en una frase.</p>
 </blockquote>
 <p>Fíjate en el pedido: <strong>le pides que explique, no que resuelva</strong>. Los retos son tuyos.</p>
+<p>Pedir explicaciones en vez de soluciones parece más lento, pero es la forma de aprender con un agente.
+Si te resuelve el reto, la prueba pasa y tú no sabes por qué. Si te lo explica con otro ejemplo,
+tienes que llevar la idea a tu código, y eso es justo lo que fija lo aprendido.
+Cuando ya domines un tema, sí puedes pedirle código y dedicarte a revisarlo.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>¿Cambió algún archivo? No debía. Míralo con <code>git status</code> o <code>git diff</code>.</li>
@@ -1181,11 +1238,15 @@ y dime qué significa <code>&amp;'static str</code> en una frase.</p>
 <li>¿Puso <code>mut</code> en variables que no cambian? El compilador avisa con «variable does not need to be mutable».</li>
 <li>¿Convirtió con <code>as</code> (por ejemplo <code>x as u8</code>)? <code>as</code> puede cortar el número sin avisar. Pregunta si sirve <code>from</code> o <code>try_from</code>.</li>
 </ul>
+<p>Un ejemplo de por qué importa: si <code>x</code> vale 300, <code>x as u8</code> no da error, da 44. El número no cabe y se queda con lo que entra.
+Con <code>u8::try_from(x)</code> recibes un error que puedes manejar. En un precio o una cantidad, ese 44 silencioso es un fallo difícil de encontrar.</p>
 <h2>Práctica</h2>
 <pre><code>cargo test --manifest-path ejercicios/01-tipos/Cargo.toml
 </code></pre>
 <p>Resuelve los siete retos. Uno por uno: cambia un <code>todo!()</code>, ejecuta, lee.
 Después, sin mirar, escribe en un proyecto nuevo una función que diga si un año es bisiesto, con sus pruebas.</p>
+<p>La regla del bisiesto: divisible por 4, salvo los divisibles por 100, que solo lo son si también son divisibles por 400.
+Escribe una prueba para cada parte de la regla, por ejemplo con 2024, 1900 y 2000.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li>Las siete pruebas pasan.</li>
@@ -1202,7 +1263,7 @@ Después, sin mirar, escribe en un proyecto nuevo una función que diga si un a�
 </section>
 <section id="leccion3">
 <h1>3. Propiedad y préstamos</h1>
-<p class="cap-info">Capítulo 5 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 5 de 22. Unos 6 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 7,5 horas (2 de lectura, 5,5 de práctica). Una semana entera. <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/02-propiedad</a>.</p>
@@ -1220,6 +1281,10 @@ Rust no tiene recolector. Usa tres reglas que se comprueban <strong>al compilar<
 <p>Piensa en un libro. Tiene un dueño. El dueño puede <strong>regalarlo</strong> (mover): ya no lo tiene.
 Puede <strong>prestarlo para leer</strong> a varias personas a la vez. O puede <strong>prestarlo para escribir en él</strong> a una sola persona,
 y mientras tanto nadie más lo lee. Y un préstamo no puede durar más que el libro.</p>
+<p>¿Por qué tanto trabajo? Porque los dos caminos de siempre tienen un costo. Liberar la memoria a mano, como en C,
+provoca fallos graves cuando alguien se olvida o libera dos veces. Un recolector de basura evita esos fallos,
+pero gasta tiempo y memoria mientras el programa corre. Rust toma lo mejor de los dos: la memoria se libera sola,
+en el momento exacto, y el costo se paga una sola vez, al compilar.</p>
 <h2>Parte 1: mover</h2>
 <pre><code class="language-rust">let a = String::from(&quot;hola&quot;);
 let b = a;              // el texto pasa a ser de b
@@ -1248,6 +1313,11 @@ help: consider cloning the value if the performance cost is acceptable
 <li><code>help: consider cloning</code>: la ayuda propone copiar. <strong>Casi nunca es lo que quieres.</strong> Lo que quieres casi siempre es prestar (parte 3).</li>
 </ul>
 <p>En otros lenguajes, <code>b = a</code> deja dos nombres para el mismo dato. En Rust, no: deja uno.</p>
+<p>¿Por qué mover y no copiar? Un <code>String</code> guarda sus letras en otra parte de la memoria; la variable solo tiene
+la dirección, el largo y la capacidad. Si <code>b = a</code> copiara solo esa dirección, habría dos dueños del mismo texto,
+y al cerrarse la llave los dos intentarían liberarlo. Liberar dos veces es justo el fallo que Rust quiere impedir.
+Copiar todas las letras, en cambio, sería lento sin que nadie lo pidiera. Por eso Rust elige lo tercero:
+el valor cambia de dueño y el anterior queda vacío.</p>
 <p><strong>Pasar un valor a una función también lo mueve:</strong></p>
 <pre><code class="language-rust">fn imprimir(texto: String) {
     println!(&quot;{texto}&quot;);
@@ -1257,6 +1327,8 @@ let saludo = String::from(&quot;hola&quot;);
 imprimir(saludo);
 imprimir(saludo);                  // error E0382: use of moved value
 </code></pre>
+<p>La función se quedó con el texto y lo liberó al terminar. Para usar <code>saludo</code> otra vez, la función tendría que
+devolverlo o, mejor, pedirlo prestado. Eso viene en la parte 3.</p>
 <h2>Parte 2: copiar</h2>
 <p>Con números no pasa:</p>
 <pre><code class="language-rust">let a = 5;
@@ -1268,6 +1340,9 @@ y las tuplas hechas solo de esos tipos. Se dice que son <code>Copy</code>.</p>
 <p><code>String</code>, <code>Vec</code> y casi todo lo que guarda datos de tamaño variable <strong>no</strong> son <code>Copy</code>: se mueven.</p>
 <p><code>.clone()</code> hace una copia completa a propósito. Es correcto cuando de verdad necesitas dos datos independientes.
 Es un parche cuando lo pones solo para que el compilador se calle.</p>
+<p>Un <code>clone()</code> con motivo: guardas una lista original y quieres ordenar una versión aparte, sin tocar la primera.
+Ahí necesitas dos listas de verdad. Un <code>clone()</code> parche: el compilador dice <code>value moved here</code> y añades <code>.clone()</code>
+sin preguntarte por qué se movió. El programa compila, pero copia datos sin motivo y esconde lo que había que aprender.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion3" data-sigue="leccion3-2" data-titulo="3 · Propiedad y préstamos (2/3)">
@@ -1278,7 +1353,7 @@ Es un parche cuando lo pones solo para que el compilador se calle.</p>
 </section>
 <section id="leccion3-2">
 <h1>3. Propiedad y préstamos <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 6 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 6 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1318,6 +1393,8 @@ Puedes tener todas las referencias de lectura que quieras a la vez.</p>
 </table></div>
 <p>Regla práctica: los parámetros que solo leen texto se escriben <code>&amp;str</code>. Así aceptan <code>"literal"</code> y también <code>&amp;mi_string</code>.
 Lo mismo con las listas: <code>&amp;[i32]</code> en lugar de <code>&amp;Vec&lt;i32&gt;</code>.</p>
+<p>Si la función pide <code>&amp;str</code> y tú tienes un <code>String</code>, basta con escribir <code>&amp;saludo</code>: Rust convierte solo el <code>&amp;String</code> en <code>&amp;str</code>.
+Al revés no funciona, porque un <code>&amp;str</code> no es dueño de nada y no puede volverse un <code>String</code> sin copiar el texto.</p>
 <h2>Parte 4: prestar para cambiar (<code>&amp;mut</code>)</h2>
 <pre><code class="language-rust">fn gritar(texto: &amp;mut String) {
     texto.push('!');
@@ -1328,6 +1405,8 @@ gritar(&amp;mut saludo);
 println!(&quot;{saludo}&quot;);    // hola!
 </code></pre>
 <p>Tres cosas tienen que decir <code>mut</code>: la variable (<code>let mut</code>), el préstamo (<code>&amp;mut saludo</code>) y el parámetro (<code>&amp;mut String</code>).</p>
+<p>Parece mucho, pero tiene un motivo: quien lee la llamada <code>gritar(&amp;mut saludo)</code> sabe, sin abrir la función,
+que <code>saludo</code> puede cambiar. En otros lenguajes eso no se ve en la llamada.</p>
 <p>Y aquí está la regla 3: <strong>o muchos lectores, o un escritor.</strong></p>
 <pre><code class="language-rust">let mut lista = vec![1, 2, 3];
 let primero = &amp;lista[0];     // préstamo de lectura
@@ -1359,6 +1438,14 @@ que ya no es válido. En C eso es un fallo de seguridad. En Rust no compila.</p>
 <li><strong>Clonar</strong>: solo si de verdad necesitas dos datos.</li>
 </ul>
 <p>El hermano de este error es <code>E0499</code>: dos préstamos <code>&amp;mut</code> a la vez. Se lee igual.</p>
+<p>Mira este caso, que sí compila:</p>
+<pre><code class="language-rust">let mut lista = vec![1, 2, 3];
+let primero = &amp;lista[0];
+println!(&quot;{primero}&quot;);       // último uso del préstamo
+lista.push(4);               // ya no hay préstamo vivo: bien
+</code></pre>
+<p>Es casi el mismo código de antes; solo cambió el orden. El compilador mira dónde se usa cada préstamo
+por última vez, no dónde se cierra la llave.</p>
 <h2>Parte 5: un préstamo no dura más que el dueño</h2>
 <pre><code class="language-rust">fn crear() -&gt; &amp;String {
     let texto = String::from(&quot;hola&quot;);
@@ -1394,6 +1481,8 @@ help: consider introducing a named lifetime parameter
 </code></pre>
 <p><code>'a</code> es una <strong>vida</strong> (en inglés, <em>lifetime</em>): un nombre para «cuánto dura un préstamo».
 La firma corregida dice: «el resultado vale mientras valgan <code>a</code> y <code>b</code>». No cambia nada al ejecutar. Es solo información para el compilador.</p>
+<p>Una idea equivocada muy común es creer que <code>'a</code> hace que un dato viva más. No lo hace.
+Una vida solo <strong>describe</strong> una relación que ya existe. Si el dato muere antes, el compilador se queja igual, con <code>'a</code> o sin ella.</p>
 <p>En este curso casi no escribirás vidas. Con una función y un solo parámetro prestado, el compilador las deduce.
 Si te ves poniendo <code>'a</code> en muchos sitios, para: casi siempre hay un diseño más simple, con datos propios.</p>
 
@@ -1406,7 +1495,7 @@ Si te ves poniendo <code>'a</code> en muchos sitios, para: casi siempre hay un d
 </section>
 <section id="leccion3-3">
 <h1>3. Propiedad y préstamos <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 7 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 7 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1439,6 +1528,12 @@ Si te ves poniendo <code>'a</code> en muchos sitios, para: casi siempre hay un d
 </tr>
 </tbody>
 </table></div>
+<p>Para elegir la firma de una función tuya, pregúntate qué hace con el dato. Si solo lo lee, pide <code>&amp;str</code> o <code>&amp;[T]</code>.
+Si lo cambia y quien llama lo necesita después, pide <code>&amp;mut</code>. Si lo guarda dentro de otra cosa, por ejemplo en un struct
+que vivirá más que la llamada, pide el valor entero. Empieza siempre por lo más modesto, el préstamo de lectura,
+y sube solo si el diseño lo pide.</p>
+<p>Lo mismo vale para lo que devuelve. Si la función fabrica un dato nuevo, lo devuelve entero: <code>String</code>, <code>Vec</code>.
+Devolver una referencia solo tiene sentido si apunta a algo que recibió como parámetro.</p>
 <h2>Seis programas rotos</h2>
 <p>Para cada uno: <strong>predice el error</strong>, compílalo en un proyecto de prueba, lee el mensaje entero y arréglalo <strong>sin <code>clone()</code></strong>.</p>
 <pre><code class="language-rust">// 1
@@ -1479,6 +1574,9 @@ println!(&quot;{referencia}&quot;);
 </code></pre>
 <p>Pistas: 1 y 2 son de mover. 3 es de <code>mut</code>. 4 y 5 son de «muchos lectores o un escritor». 6 es de «el préstamo dura más que el dueño» (<code>E0597</code>).
 En el programa 2, <code>{numeros:?}</code> imprime la lista en formato de depuración.</p>
+<p>No te saltes la predicción. Escribir en un papel «error de mover en la línea 3» antes de compilar te obliga
+a aplicar las reglas con tu cabeza, no con la del compilador. Si fallas, no pasa nada: compara tu predicción
+con el mensaje y busca qué regla no viste. Ese ejercicio es el que hace que, en unas semanas, tu código compile a la primera.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Tengo este error de Rust [pega el mensaje completo]. No me des el código arreglado.
@@ -1495,6 +1593,8 @@ Explícame qué regla de propiedad rompe, en qué línea, y dame dos formas de a
 <li>Y lo de siempre: <code>cargo check</code>, <code>cargo clippy</code> y <code>cargo test</code>, ejecutados por ti.</li>
 </ul>
 <p>Buscar los <code>clone()</code> es rápido: <code>git diff</code> y mira las líneas nuevas.</p>
+<p>No todos los <code>clone()</code> son malos. Si el agente da un motivo concreto, como guardar una copia antes de cambiar el original,
+acéptalo. Lo que no vale es «lo puse porque el compilador se quejaba»: ahí hay algo que entender, y es justo lo que esta lección enseña.</p>
 <h2>Práctica</h2>
 <pre><code>cargo test --manifest-path ejercicios/02-propiedad/Cargo.toml
 </code></pre>
@@ -1517,7 +1617,7 @@ Explícame qué regla de propiedad rompe, en qué línea, y dame dos formas de a
 </section>
 <section id="leccion4">
 <h1>4. Structs, enums y match</h1>
-<p class="cap-info">Capítulo 8 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 8 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3,5 horas (1 de lectura, 2,5 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/03-structs-enums</a>.</p>
@@ -1616,6 +1716,11 @@ fn describir(pedido: &amp;Pedido) -&gt; String {
 <p><code>match</code> compara con cada patrón y <strong>saca los datos</strong> de dentro de la variante. <code>_</code> significa «cualquier otro caso».</p>
 <p>La ventaja frente a un texto como <code>"pendiente"</code> o un número de estado: no existe un estado mal escrito,
 y un pedido pendiente <strong>no puede</strong> tener guía. Los estados imposibles no se pueden construir.</p>
+<p>Un detalle del ejemplo: el precio se guarda en <strong>centavos</strong>, como entero, y no como <code>f64</code>. Los decimales de la computadora
+no representan exactamente cantidades como 0,1, y en dinero esos restos se acumulan. Con enteros, cada suma es exacta.</p>
+<p>Y otro: <code>rebajar</code> resta sin mirar. Si la rebaja es mayor que el precio, un <code>u32</code> no puede quedar negativo,
+y en modo de desarrollo el programa se detiene. Una versión más cuidadosa usaría <code>checked_sub</code>, que devuelve un <code>Option</code>.
+Lo verás en la lección 5.</p>
 <h2>El error típico del compilador</h2>
 <p>Añade una variante y olvida un caso:</p>
 <pre><code class="language-rust">fn describir(pedido: &amp;Pedido) -&gt; String {
@@ -1676,7 +1781,7 @@ Escribe una función que diga si se puede cancelar. Usa match sin el caso <code>
 </section>
 <section id="leccion5">
 <h1>5. Option, Result y el operador ?</h1>
-<p class="cap-info">Capítulo 9 de 22. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 9 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 4 horas (1 de lectura, 3 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/04-errores</a>.</p>
@@ -1705,6 +1810,9 @@ Escribe una función que diga si se puede cancelar. Usa match sin el caso <code>
 </table></div>
 <p>La diferencia con otros lenguajes: <strong>está en el tipo</strong>. Una función que devuelve <code>Option&lt;u32&gt;</code> no devuelve un número:
 devuelve «quizá un número». No puedes usarlo sin decidir qué haces si no está. El compilador no te deja olvidarlo.</p>
+<p>Piensa en un <code>Option</code> como una caja cerrada: puede tener algo dentro o estar vacía, y para saberlo tienes que abrirla.
+En otros lenguajes, una variable que dice ser un usuario puede valer <code>null</code> sin aviso, y el programa se cae lejos
+de donde nació el problema. En Rust, si un dato puede faltar, el tipo lo dice, y quien lo usa tiene que abrir la caja.</p>
 <h2>Ejemplo mínimo</h2>
 <pre><code class="language-rust">fn buscar_precio(codigo: &amp;str) -&gt; Option&lt;u32&gt; {
     match codigo {
@@ -1723,9 +1831,13 @@ if let Some(precio) = buscar_precio(&quot;pan&quot;) {
     println!(&quot;cuesta {precio}&quot;);
 }
 </code></pre>
+<p><code>if let</code> es un <code>match</code> de un solo caso: si el valor encaja con el patrón, entra; si no, sigue de largo.</p>
 <p><code>Result</code> es igual, con un error dentro:</p>
 <pre><code class="language-rust">let numero: Result&lt;u32, std::num::ParseIntError&gt; = &quot;42&quot;.parse::&lt;u32&gt;();
 </code></pre>
+<p><code>parse</code> devuelve un <code>Result</code> porque el texto puede no ser un número: <code>"hola".parse::&lt;u32&gt;()</code> da <code>Err</code>.
+La parte <code>::&lt;u32&gt;</code> le dice a <code>parse</code> qué tipo quieres obtener; por su forma la llaman <em>turbofish</em>.
+También vale escribir el tipo solo en la variable y dejar que el compilador lo deduzca.</p>
 <h2>El operador <code>?</code></h2>
 <p>Escribir un <code>match</code> por cada paso cansa. <code>?</code> hace esto: <strong>si es <code>Ok</code>, saca el valor; si es <code>Err</code>, sale de la función devolviendo ese error.</strong></p>
 <pre><code class="language-rust">use std::num::ParseIntError;
@@ -1738,6 +1850,9 @@ fn sumar_textos(a: &amp;str, b: &amp;str) -&gt; Result&lt;u32, ParseIntError&gt;
 </code></pre>
 <p>Se parece a una excepción que sube, con una diferencia grande: se ve en el código (cada <code>?</code>) y se ve en la firma (<code>Result</code>).
 <code>?</code> también sirve con <code>Option</code>, en funciones que devuelven <code>Option</code>.</p>
+<p>Lee cada <code>?</code> como una salida posible. En <code>sumar_textos</code> hay dos: si <code>a</code> no es un número, la función termina
+en la primera línea y <code>b</code> ni se mira. Así el camino feliz se lee de corrido, de arriba abajo,
+y los errores suben solos a quien llamó, que decide qué hacer con ellos.</p>
 <h2>Tu propio tipo de error</h2>
 <p>Para un programa real conviene un enum con todo lo que puede salir mal:</p>
 <pre><code class="language-rust">#[derive(Debug)]
@@ -1754,6 +1869,10 @@ fn leer_cantidad(texto: &amp;str) -&gt; Result&lt;u32, ErrorPedido&gt; {
 }
 </code></pre>
 <p><code>map_err</code> cambia el error de un tipo a otro. <code>|_| ...</code> es una función anónima (una <em>closure</em>) que no usa su parámetro.</p>
+<p>¿Por qué un enum y no un texto? Con <code>Result&lt;u32, String&gt;</code>, quien llama recibe una frase y solo puede mostrarla.
+Con un enum, puede decidir: una cantidad inválida se le vuelve a pedir al usuario; un código desconocido se busca en otra lista.
+Además, el <code>match</code> sobre el error obliga a tratar cada caso, y si mañana agregas una variante,
+el compilador te lleva a cada lugar que hay que revisar.</p>
 <h2>Las herramientas de cada día</h2>
 <div class="tabla"><table>
 <thead>
@@ -1796,6 +1915,9 @@ fn leer_cantidad(texto: &amp;str) -&gt; Result&lt;u32, ErrorPedido&gt; {
 </tr>
 </tbody>
 </table></div>
+<p>No hace falta memorizar la tabla. Lo importante es la idea: casi siempre hay un método que hace en una línea
+lo que harías con un <code>match</code>. Si escribes un <code>match</code> que solo transforma o reemplaza un valor, pregunta si hay
+un método para eso. Clippy suele avisarte cuando lo encuentra.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion5" data-sigue="leccion5-2" data-titulo="5 · Option, Result y ? (2/2)">
@@ -1806,7 +1928,7 @@ fn leer_cantidad(texto: &amp;str) -&gt; Result&lt;u32, ErrorPedido&gt; {
 </section>
 <section id="leccion5-2">
 <h1>5. Option, Result y el operador ? <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 10 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 10 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1821,6 +1943,11 @@ En un servidor, un panic en medio de un pedido es un error 500 o una conexión c
 <li>Hay una excepción honesta: algo que no puede fallar por construcción. Entonces se usa <code>expect("por qué no puede fallar")</code>,
   con el motivo escrito.</li>
 </ul>
+<p>La diferencia entre los dos es el mensaje. <code>unwrap()</code> sobre un <code>None</code> dice algo genérico,
+«called <code>Option::unwrap()</code> on a <code>None</code> value», y te deja adivinando. <code>expect("la configuración ya se validó al arrancar")</code>
+dice qué suposición se rompió: si alguna vez se cae, el mensaje te lleva directo al motivo.</p>
+<p>Un panic no es lo mismo que un error. Un <code>Err</code> es algo que puede pasar y que el programa sabe manejar:
+un dato mal escrito, un archivo que no está. Un panic es un fallo del programa: algo que, según quien lo escribió, no debía pasar nunca.</p>
 <h2>El error típico del compilador</h2>
 <p><strong>Uno: usar un <code>Option</code> como si fuera el valor.</strong></p>
 <pre><code class="language-rust">let total = buscar_precio(&quot;pan&quot;) * 2;
@@ -1846,6 +1973,9 @@ En un servidor, un panic en medio de un pedido es un error 500 o una conexión c
 </code></pre>
 <p>La función promete <code>ErrorPedido</code> y le llega un <code>ParseIntError</code>. Se arregla con <code>map_err</code>.
 Más adelante verás otra forma: implementar <code>From</code> para que <code>?</code> convierta solo.</p>
+<p>Fíjate en lo que tienen en común los tres errores: el compilador te obliga a decidir qué pasa cuando algo falta o falla.
+Parece trabajo extra, y al principio lo es. A cambio, cuando el programa compila, ya pensaste en cada caso.
+En PHP o JavaScript ese caso aparece el día que lo encuentra un usuario.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Escribe una función que reciba un texto como "12:30" y devuelva los minutos desde medianoche.
@@ -1861,6 +1991,9 @@ Sin unwrap ni expect. Con pruebas para cada error.</p>
 <li>¿Hay una prueba por cada variante del error? Si falta una, pídela.</li>
 <li>¿Usó bibliotecas como <code>anyhow</code> o <code>thiserror</code>? Son buenas y muy usadas. En este curso se aprende primero sin ellas.</li>
 </ul>
+<p>Un truco para revisar rápido: busca con el editor el texto <code>unwrap</code> en toda la carpeta <code>src</code>. Cada resultado fuera de las pruebas
+merece una pregunta. Lo mismo con <code>.ok()</code>: convierte un error en <code>None</code>, y el motivo del fallo se pierde para siempre.
+A veces es justo lo que se quiere, por ejemplo cuando solo importa si algo funcionó; pero tiene que ser una decisión, no un descuido.</p>
 <h2>Práctica</h2>
 <pre><code>cargo test --manifest-path ejercicios/04-errores/Cargo.toml
 </code></pre>
@@ -1881,7 +2014,7 @@ Sin unwrap ni expect. Con pruebas para cada error.</p>
 </section>
 <section id="leccion6">
 <h1>6. Traits, genéricos, colecciones e iteradores</h1>
-<p class="cap-info">Capítulo 11 de 22. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 11 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 6 horas (2 de lectura, 4 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/05-traits-iteradores</a>.</p>
@@ -1901,6 +2034,12 @@ impl Describir for Libro {
 }
 </code></pre>
 <p>Ya usaste traits sin saberlo: <code>Debug</code>, <code>Clone</code>, <code>PartialEq</code> y <code>Copy</code> lo son. <code>#[derive(...)]</code> escribe el <code>impl</code> por ti.</p>
+<p>¿Para qué sirve? Para escribir código que funcione con cualquier tipo que cumpla la promesa. Una función que necesita
+«algo que se pueda describir» no tiene que conocer <code>Libro</code>, ni <code>Pelicula</code>, ni lo que inventes mañana: le basta
+con que implementen <code>Describir</code>. A diferencia de la herencia, aquí no hay una clase madre. Cada tipo dice por su cuenta
+qué traits cumple, y puede cumplir muchos a la vez.</p>
+<p>Un trait también puede traer métodos ya escritos, con un cuerpo por defecto. Quien lo implementa los recibe gratis.
+Así funcionan los iteradores del próximo capítulo: se implementa un solo método, <code>next</code>, y se reciben decenas más.</p>
 <p>Los que verás con Axum:</p>
 <div class="tabla"><table>
 <thead>
@@ -1950,7 +2089,13 @@ impl Describir for Libro {
 where
     T: PartialOrd + Copy,
 </code></pre>
+<p><code>PartialOrd + Copy</code> significa que hacen falta las dos condiciones: que el tipo se pueda comparar con <code>&lt;</code> y <code>&gt;</code>, y que se copie solo.
+Con <code>+</code> se suman condiciones. Si una firma de la documentación te parece ilegible, léela por partes:
+primero el nombre, después qué recibe, qué devuelve y, por último, qué exige a cada tipo.</p>
 <p>Con esto ya puedes leer firmas de la documentación. Escribir genéricos propios casi no hará falta en este curso.</p>
+<p>Cuando un error diga «the trait bound ... is not satisfied», casi siempre significa esto: pasaste un tipo que no cumple
+la condición escrita entre <code>&lt; &gt;</code> o en el <code>where</code>. La salida es implementar ese trait para tu tipo, muchas veces con un <code>derive</code>,
+o pasar otro tipo.</p>
 <h2>Colecciones</h2>
 <div class="tabla"><table>
 <thead>
@@ -1992,6 +2137,9 @@ let edad = edades.get(&quot;Ana&quot;);         // Option&lt;&amp;u32&gt;
 *edades.entry(String::from(&quot;Luz&quot;)).or_insert(0) += 1;
 </code></pre>
 <p>Fíjate: <code>get</code> devuelve <code>Option</code>. <code>lista[10]</code> detiene el programa si no existe. En un servidor, usa <code>get</code>.</p>
+<p>Un detalle de <code>HashMap</code>: no guarda ningún orden. Si lo recorres en dos ejecuciones distintas, los pares pueden salir en otro orden.
+Si necesitas orden por clave, existe <code>BTreeMap</code>, que se usa igual. Y la línea con <code>entry</code> hace en un paso
+«busca a Luz; si no está, ponla con cero; luego súmale uno». Es la forma corta de contar apariciones.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion6" data-sigue="leccion6-2" data-titulo="6 · Traits e iteradores (2/2)">
@@ -2147,7 +2295,7 @@ un HashMap con el total por producto. Recibe &amp;[Venta]. Explícame por qué e
 </section>
 <section id="leccion7">
 <h1>7. Async con Tokio (lo justo)</h1>
-<p class="cap-info">Capítulo 13 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 13 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3,5 horas (1 de lectura, 2,5 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/06-async</a>.</p>
@@ -2189,6 +2337,9 @@ async fn main() {
 }
 </code></pre>
 <p><code>#[tokio::main]</code> arranca el motor y ejecuta tu <code>main</code> dentro.</p>
+<p>Fíjate en los números del ejemplo. Con dos <code>.await</code> seguidos, el pan no empieza hasta que termina el café: 200 más 300.
+Con <code>join!</code> los dos esperan al mismo tiempo, y el total es lo que tarda el más lento.
+Es como en una cocina: no hace falta mirar el agua hasta que hierva para poner el pan a tostar.</p>
 <h2>Las cuatro piezas que usarás</h2>
 <div class="tabla"><table>
 <thead>
@@ -2217,6 +2368,8 @@ async fn main() {
 </tbody>
 </table></div>
 <p>Con Axum casi no llamarás a <code>spawn</code>: Axum lanza una tarea por cada conexión. Tú escribes funciones <code>async</code> y pones <code>.await</code>.</p>
+<p>Una diferencia entre <code>join!</code> y <code>spawn</code>: con <code>join!</code>, los futuros avanzan dentro de la misma tarea, y si esa tarea se cancela,
+se cancelan con ella. Con <code>spawn</code>, la tarea nueva sigue sola aunque nadie espere su resultado.</p>
 <h2>Dos reglas para no romper el servidor</h2>
 <p><strong>No bloquees el hilo.</strong> Dentro de una función <code>async</code>, nada que tarde y no tenga <code>.await</code>:</p>
 <div class="tabla"><table>
@@ -2242,6 +2395,9 @@ async fn main() {
 </tbody>
 </table></div>
 <p>Si bloqueas, ese hilo deja de atender a todos los demás. No da error: el servidor se vuelve lento.</p>
+<p>Un ejemplo para verlo: un servidor con cuatro hilos y cuatro pedidos que llaman a <code>std::thread::sleep</code> durante un segundo.
+En ese segundo no queda ningún hilo libre, y el quinto pedido espera aunque sea el más simple de todos.
+Con <code>tokio::time::sleep</code>, los cuatro esperan sin ocupar ningún hilo.</p>
 <p><strong>Cuidado con los candados.</strong> Para compartir datos entre tareas se usa <code>Arc&lt;Mutex&lt;...&gt;&gt;</code> (lección 8).
 Hay dos <code>Mutex</code>: el de <code>std::sync</code> y el de <code>tokio::sync</code>. Regla simple para este curso:
 si vas a hacer <code>.await</code> con el candado tomado, usa el de Tokio. Y en todo caso, suéltalo pronto.</p>
@@ -2255,7 +2411,7 @@ si vas a hacer <code>.await</code> con el candado tomado, usa el de Tokio. Y en 
 </section>
 <section id="leccion7-2">
 <h1>7. Async con Tokio (lo justo) <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 14 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 14 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2278,9 +2434,15 @@ help: consider `await`ing on the `Future` and calling the method on its `Output`
 <p>Léelo: <code>impl Future&lt;Output = String&gt;</code> significa «un futuro que dará un <code>String</code>». Todavía no es el <code>String</code>.
 Si no usas el valor para nada, no hay error: solo un aviso, «unused implementer of <code>Future</code> that must be used»,
 y la tarea <strong>nunca se ejecuta</strong>. No dejes pasar los avisos.</p>
+<p>Esto es distinto de JavaScript. Allí una promesa empieza a trabajar apenas la creas, aunque nadie la espere.
+En Rust, un futuro es una receta: describe el trabajo, pero no lo hace hasta que alguien lo espera con <code>.await</code>
+o lo entrega al motor con <code>spawn</code>.</p>
 <p><strong>Dos: <code>.await</code> fuera de una función <code>async</code>.</strong></p>
 <pre><code>error[E0728]: `await` is only allowed inside `async` functions and blocks
 </code></pre>
+<p>Pasa cuando escribes <code>.await</code> en una función normal, por ejemplo en un <code>main</code> sin <code>#[tokio::main]</code>.
+El arreglo es marcar la función con <code>async</code>. Ojo: entonces quien la llama también tiene que esperarla.
+<code>async</code> se contagia hacia arriba hasta llegar al motor, que en Axum ya está puesto.</p>
 <p><strong>Tres: el más largo de todos.</strong></p>
 <pre><code>error: future cannot be sent between threads safely
   |
@@ -2290,12 +2452,17 @@ note: future is not `Send` as this value is used across an await
 <p>Asusta, pero se lee como cualquier <code>E0277</code>. Busca <strong>qué tipo</strong> (<code>MutexGuard</code>) y <strong>qué trait</strong> (<code>Send</code>).
 La nota dice dónde: el candado de <code>std</code> sigue tomado al llegar a un <code>.await</code>.
 Arreglo: soltar el candado antes del <code>.await</code> (cerrando un bloque <code>{ }</code>), o usar el <code>Mutex</code> de Tokio.</p>
+<p>¿Por qué pasa? Tokio puede mover una tarea de un hilo a otro cada vez que llega a un <code>.await</code>.
+Todo lo que la tarea guarda en ese momento tiene que poder viajar entre hilos, es decir, ser <code>Send</code>.
+El candado de <code>std</code> no lo es: lo tiene que soltar el mismo hilo que lo tomó. Por eso el compilador se niega.
+En otros lenguajes lo descubrirías con un servidor colgado; aquí aparece al compilar.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Escribe una función async que reciba una lista de milisegundos, lance una tarea de Tokio por cada uno
 que espere ese tiempo, y devuelva cuántas terminaron antes de 1 segundo. Sin unwrap. Con una prueba
 que use #[tokio::test(start_paused = true)] y explícame qué hace start_paused.</p>
 </blockquote>
+<p>Fíjate en que el pedido termina con una pregunta: así el agente no solo escribe, también te explica algo nuevo.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li><code>cargo check</code>, <code>cargo clippy</code>, <code>cargo test</code>. Mira que no queden avisos de futuros sin usar.</li>
@@ -2305,6 +2472,9 @@ que use #[tokio::test(start_paused = true)] y explícame qué hace start_paused.
 <li>¿Añadió <code>features = ["full"]</code>? Para aprender está bien. Pregunta cuáles usa de verdad.</li>
 <li>¿Puso <code>async</code> en funciones que no esperan nada? Sobra.</li>
 </ul>
+<p>La pregunta del bucle merece un ejemplo. <code>for ms in lista { esperar(ms).await; }</code> espera cada tarea antes de empezar la siguiente:
+tres esperas de un segundo tardan tres segundos. Si las tareas no dependen unas de otras, se pueden lanzar todas con <code>spawn</code>
+y después esperar sus handles: el total baja a un segundo. Las pruebas del ejercicio miden justo esa diferencia.</p>
 <h2>Práctica</h2>
 <pre><code>cargo test --manifest-path ejercicios/06-async/Cargo.toml
 </code></pre>
@@ -2327,7 +2497,7 @@ La primera vez cargo descarga Tokio: hace falta internet.</p>
 </section>
 <section id="leccion8">
 <h1>8. Primera API con Axum</h1>
-<p class="cap-info">Capítulo 15 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 15 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 7,5 horas (2 de lectura, 5,5 de práctica), entre las semanas 5 y 6. <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/07-api</a>.</p>
@@ -2361,6 +2531,10 @@ La primera vez cargo descarga Tokio: hace falta internet.</p>
 </tbody>
 </table></div>
 <p>No hay controladores, ni anotaciones, ni objetos de pedido y respuesta. Son funciones y tipos.</p>
+<p>Si vienes de Laravel o de Express: un manejador hace el trabajo de una acción de controlador o de un <code>app.get(...)</code>.
+La diferencia está en los parámetros. En vez de recibir un objeto «pedido» y sacar de él lo que necesitas,
+la función <strong>declara</strong> lo que necesita y Axum se lo entrega. Si no puede, por ejemplo porque el JSON está mal,
+responde con un error sin llamar a tu función.</p>
 <h2>Ejemplo mínimo</h2>
 <p><code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[package]
@@ -2401,6 +2575,8 @@ let app = Router::new()
     .route(&quot;/tareas&quot;, get(listar).post(crear))          // dos métodos, misma dirección
     .route(&quot;/tareas/{id}&quot;, get(ver).delete(borrar));    // {id} es un parámetro
 </code></pre>
+<p>Si llega un pedido a una dirección que no está en la tabla, Axum responde 404. Si la dirección existe pero el método no,
+por ejemplo un <code>PUT /tareas</code>, responde 405: método no permitido. No tienes que escribir nada para eso.</p>
 <h2>Extractores</h2>
 <p>Lo que el manejador necesita, lo pide como parámetro. Axum lo saca del pedido:</p>
 <div class="tabla"><table>
@@ -2443,6 +2619,8 @@ async fn ver(Path(id): Path&lt;u64&gt;) -&gt; String {
 <p><code>Path(id): Path&lt;u64&gt;</code> es un patrón, como en <code>match</code>: abre el <code>Path</code> y deja el número en <code>id</code>.
 Si alguien pide <code>/tareas/abc</code>, Axum responde con un error 400 él solo: tu función ni se entera.
 El tipo valida la entrada.</p>
+<p>Es una idea que se repite en todo Axum: en lugar de revisar los datos a mano con varios <code>if</code>, eliges un tipo
+que solo puede contener datos válidos. Si <code>id</code> es <code>u64</code>, dentro de la función ya es un entero sin signo, sin más controles.</p>
 <p><strong>Regla de orden:</strong> el extractor que lee el cuerpo (<code>Json</code>) va <strong>el último</strong>. El cuerpo se puede leer una sola vez.</p>
 <h2>JSON con serde</h2>
 <p><strong>serde</strong> convierte entre structs y JSON. Basta con dos <code>derive</code>:</p>
@@ -2467,6 +2645,8 @@ async fn crear(Json(nueva): Json&lt;NuevaTarea&gt;) -&gt; Json&lt;Tarea&gt; {
 </code></pre>
 <p>Si el JSON llega sin <code>titulo</code>, o con un número en su lugar, Axum rechaza el pedido antes de llamar a tu función.
 Un campo que puede faltar se declara <code>Option&lt;String&gt;</code>.</p>
+<p>serde usa el nombre del campo tal cual: <code>titulo</code> en el struct es <code>"titulo"</code> en el JSON.
+Si el JSON trae un campo de más, por defecto se ignora, sin error.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion8" data-sigue="leccion8-2" data-titulo="8 · Primera API con Axum (2/3)">
@@ -2477,7 +2657,7 @@ Un campo que puede faltar se declara <code>Option&lt;String&gt;</code>.</p>
 </section>
 <section id="leccion8-2">
 <h1>8. Primera API con Axum <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 16 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 16 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2521,6 +2701,9 @@ async fn crear(Json(nueva): Json&lt;NuevaTarea&gt;) -&gt; (StatusCode, Json&lt;T
     (StatusCode::CREATED, Json(tarea))
 }
 </code></pre>
+<p>El código de estado es parte del contrato de la API. 201 dice «se creó algo nuevo»; 200, «aquí tienes lo que pediste»;
+204, «hecho, y no hay nada que mostrar», lo habitual al borrar. Quien use tu API, sea una página o una aplicación
+del celular, decide qué hacer leyendo ese número antes que el cuerpo.</p>
 <h2>Estado compartido</h2>
 <p>Los manejadores necesitan compartir cosas: una lista en memoria, la conexión a la base de datos.
 Aquí se junta todo lo anterior. Cada pedido corre en su propia tarea, quizá en otro hilo.
@@ -2565,9 +2748,13 @@ let app = Router::new()
 </tr>
 </tbody>
 </table></div>
+<p>Juntas, las dos piezas dicen: «muchos pueden tener la lista, pero solo uno a la vez la toca».</p>
 <p>Aquí hay dos <code>clone()</code> que <strong>sí</strong> tienen motivo. El del <code>Estado</code>: es el modo de compartir.
 Y <code>tareas.clone()</code> en <code>listar</code>: la respuesta tiene que salir de la función y el candado se queda dentro.
 Saber distinguir un <code>clone()</code> con motivo de uno puesto para callar al compilador es media lección 3.</p>
+<p>Fíjate también en cuánto dura el candado en <code>listar</code>: se toma, se copia la lista y se suelta al terminar la función.
+Mientras tanto, cualquier otro pedido que quiera la lista espera su turno. Por eso, con el candado tomado, solo trabajo rápido:
+nada de llamar a otro servicio ni de esperar a la base de datos.</p>
 <h2>El error típico del compilador</h2>
 <p>El error más famoso de Axum:</p>
 <pre><code>error[E0277]: the trait bound `fn(Json&lt;NuevaTarea&gt;, State&lt;Estado&gt;) -&gt; impl Future&lt;Output = Json&lt;Tarea&gt;&gt; {crear}: Handler&lt;_, _&gt;` is not satisfied
@@ -2583,12 +2770,16 @@ Saber distinguir un <code>clone()</code> con motivo de uno puesto para callar al
 <li>El tipo de <code>State&lt;…&gt;</code> no es el mismo que se pasó a <code>with_state</code>.</li>
 <li>La función no es <code>async</code>.</li>
 </ol>
+<p>Una forma de encontrar la causa sin ayuda: quita los parámetros del manejador uno por uno hasta que compile.
+El último que quitaste es el culpable. Con un manejador de dos o tres parámetros, se encuentra en un minuto.</p>
 <p>Axum trae una ayuda para este caso: poner <code>#[axum::debug_handler]</code> encima del manejador da un mensaje mucho más claro.
 Necesita activar la característica <code>macros</code> de axum. Compruébalo en la documentación de tu versión antes de usarlo.</p>
 <p>Otro que verás al arrancar, y no es del compilador:</p>
 <pre><code>Error: Os { code: 98, kind: AddrInUse, message: &quot;Address already in use&quot; }
 </code></pre>
 <p>El puerto está ocupado: hay otra copia del servidor corriendo. El número del código cambia según el sistema.</p>
+<p>En Windows el mensaje y el código son otros, pero dicen lo mismo. Busca la terminal donde quedó corriendo
+el servidor anterior y detenlo con Ctrl+C, o cambia el puerto en el código.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion8-2" data-sigue="leccion8-3" data-titulo="8 · Primera API con Axum (3/3)">
@@ -2599,7 +2790,7 @@ Necesita activar la característica <code>macros</code> de axum. Compruébalo en
 </section>
 <section id="leccion8-3">
 <h1>8. Primera API con Axum <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 17 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 17 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2616,6 +2807,11 @@ qué extractor actúa, cuándo se toma el candado y cuándo se suelta.</p>
 Sigue el estilo del archivo. Responde 404 si no existe. Añade su prueba. Comprueba con cargo check, clippy y test.</p>
 </blockquote>
 <p>Nombrar la versión en el pedido evita que el agente use la sintaxis antigua.</p>
+<p>El primer pedido no cambia nada a propósito. Antes de escribir código en un proyecto, conviene que el agente lo lea
+y te lo explique: así compruebas que entendió cómo está armado, y tú aprendes el camino de un pedido.
+Si en la explicación aparece algo que no coincide con el código, es una señal para no confiar a ciegas en lo que escriba después.</p>
+<p>En el segundo pedido, fíjate en «sigue el estilo del archivo». Sin esa frase, el agente puede escribir la ruta nueva a su manera,
+con otros nombres y otra forma de manejar errores, y el archivo queda mezclado. Un proyecto se lee mejor cuando todo está escrito igual.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li><code>cargo check</code>, <code>cargo clippy</code>, <code>cargo test</code>, ejecutados por ti.</li>
@@ -2629,6 +2825,9 @@ Sigue el estilo del archivo. Responde 404 si no existe. Añade su prueba. Compru
 <pre><code>curl -i http://127.0.0.1:3000/tareas
 curl -i -X POST http://127.0.0.1:3000/tareas -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;titulo\&quot;:\&quot;regar\&quot;}&quot;
 </code></pre>
+<p><code>-i</code> muestra también la cabecera de la respuesta, con el código de estado: así ves si crear devuelve 201 y no 200.
+Prueba también los casos malos: un JSON sin <code>titulo</code>, un id que no existe, un método equivocado.
+Una API se conoce por cómo responde cuando el pedido está mal.</p>
 <h2>Práctica</h2>
 <pre><code>cargo test --manifest-path ejercicios/07-api/Cargo.toml
 </code></pre>
@@ -2638,8 +2837,11 @@ curl -i -X POST http://127.0.0.1:3000/tareas -H &quot;Content-Type: application/
 <li><code>PATCH /tareas/{id}</code> para marcar una tarea como hecha.</li>
 <li><code>GET /tareas?hecha=true</code> para filtrar (este es de la lección 9, si quieres dejarlo).</li>
 </ol>
+<p>El reto 3 usa el extractor <code>Query</code>. Si lo dejas para la lección 9, no pasa nada: los otros dos no dependen de él.</p>
 <p>Primera mitad (semana 5): arma en una carpeta vacía el ejemplo mínimo, sin copiar. Luego lee <code>ejercicios/07-api</code> entero.
 Segunda mitad (semana 6): los retos.</p>
+<p>Arma el ejemplo sin copiar aunque tardes. Equivocarte en el orden de los extractores o en un <code>derive</code> ahora,
+con un programa de veinte líneas, es mucho mejor que descubrirlo dentro de un proyecto grande.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li>Tu servidor responde en el navegador.</li>
@@ -2657,7 +2859,7 @@ Segunda mitad (semana 6): los retos.</p>
 </section>
 <section id="leccion9">
 <h1>9. Errores y pruebas en una API</h1>
-<p class="cap-info">Capítulo 18 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 18 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 4 horas (1 de lectura, 3 de práctica). <strong>Ejercicio:</strong> <a href="#ejercicios">ejercicios/07-api</a>.</p>
@@ -2694,6 +2896,9 @@ Ahora los manejadores devuelven <code>Result</code> y usan <code>?</code>:</p>
 </code></pre>
 <p>Lee la última línea paso a paso: busca (<code>find</code> da un <code>Option&lt;&amp;Tarea&gt;</code>), copia la tarea encontrada (<code>cloned</code>),
 la envuelve en <code>Json</code> (<code>map</code>) y convierte el <code>None</code> en error (<code>ok_or</code>).</p>
+<p>Fíjate en el orden: primero <code>cloned</code> y después la respuesta. La tarea encontrada es un préstamo de algo que está
+dentro del candado, y el candado se suelta al terminar la función. Por eso hay que copiarla antes de que salga.
+Es el mismo motivo del <code>clone()</code> de <code>listar</code> en la lección 8.</p>
 <p>El <code>match</code> del error no tiene <code>_</code>. Si mañana añades una variante, el compilador te obliga a decidir su código HTTP.</p>
 <h2>Qué código para cada cosa</h2>
 <div class="tabla"><table>
@@ -2734,9 +2939,15 @@ la envuelve en <code>Json</code> (<code>map</code>) y convierte el <code>None</c
 </tr>
 </tbody>
 </table></div>
+<p>¿400 o 422? La diferencia es sutil, y no todas las API la usan igual. 400 dice «no entiendo lo que mandaste»:
+un JSON roto, por ejemplo. 422 dice «te entiendo, pero lo que pides no vale»: un título vacío, una fecha en el pasado.
+Lo importante es elegir un criterio y usarlo igual en toda la API.</p>
 <p>Los rechazos de los extractores (JSON mal escrito, campo que falta, ruta con letras donde va un número)
 los responde Axum con sus propios códigos. Mira cuáles en la página de extractores de <a href="#recursos">recursos</a>
 y pruébalos con <code>curl</code>.</p>
+<p>Por ejemplo, en axum 0.8: si el cuerpo no es JSON válido, responde 400; si es JSON pero le falta un campo, 422;
+y si falta la cabecera <code>Content-Type: application/json</code>, 415. Compruébalo en la documentación de tu versión,
+porque estos detalles pueden cambiar.</p>
 <h2>Errores de dentro</h2>
 <p>Cuando falla algo interno, hay dos reglas:</p>
 <ol>
@@ -2762,6 +2973,11 @@ ErrorApi::Interno(detalle) =&gt; {
     }
 }
 </code></pre>
+<p>Con ese <code>impl</code>, una línea como <code>std::fs::read_to_string(ruta)?</code> dentro de un manejador que devuelve <code>Result&lt;_, ErrorApi&gt;</code>
+ya compila: si falla, <code>?</code> llama a <code>from</code>, el error se convierte en <code>Interno</code> y el cliente recibe un 500.</p>
+<p>¿Por qué no enviar el detalle al cliente? Porque un mensaje como «no se pudo abrir el archivo de clientes en tal carpeta»
+le cuenta a cualquiera cómo está armado tu servidor. Además, al cliente no le sirve: no puede arreglarlo.
+Lo que necesita saber es que el fallo no fue suyo y que puede intentarlo más tarde.</p>
 <p>En un proyecto real, en lugar de <code>eprintln!</code> se usa una biblioteca de registro como <code>tracing</code>. Queda fuera de este curso.</p>
 
 <h2>Examen del capítulo</h2>
@@ -2773,7 +2989,7 @@ ErrorApi::Interno(detalle) =&gt; {
 </section>
 <section id="leccion9-2">
 <h1>9. Errores y pruebas en una API <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 19 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 19 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2814,6 +3030,9 @@ async fn tarea_inexistente_da_404() {
 <li>Cada error que puede dar: un 404, un 422.</li>
 <li>Que el cambio <strong>queda guardado</strong>: después de crear, pedirlo; después de borrar, que dé 404.</li>
 </ul>
+<p>Ponle a cada prueba un nombre que diga qué comprueba, como <code>tarea_inexistente_da_404</code>. Cuando falle dentro de unos meses,
+el nombre te dirá qué se rompió antes de leer el código. Y cada prueba arma su propia aplicación con <code>app()</code>:
+cargo ejecuta las pruebas en paralelo, así que ninguna debe depender de lo que dejó otra.</p>
 <h2>El error típico del compilador</h2>
 <p><strong>Uno: un error que no sabe ser respuesta.</strong></p>
 <p>Si un manejador devuelve <code>Result&lt;Json&lt;Tarea&gt;, MiError&gt;</code> y <code>MiError</code> no implementa <code>IntoResponse</code>,
@@ -2873,7 +3092,7 @@ Cuenta caracteres, no bytes. Ejecuta cargo check, clippy y test y muéstrame el 
 </section>
 <section id="leccion10">
 <h1>10. Base de datos y despliegue</h1>
-<p class="cap-info">Capítulo 20 de 22. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 20 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 6 horas (2 de lectura, 4 de práctica). No tiene carpeta de ejercicios: se trabaja sobre tu copia de <code>ejercicios/07-api</code>.</p>
@@ -2881,8 +3100,12 @@ Cuenta caracteres, no bytes. Ejecuta cargo check, clippy y test y muéstrame el 
 al escribir el curso está marcado con <strong>«compruébalo en la documentación»</strong>. Tómalo en serio: es parte del oficio.</p>
 <h2>Parte 1: base de datos con sqlx (breve)</h2>
 <h3>Qué es</h3>
-<p><strong>sqlx</strong> es una biblioteca para hablar con una base de datos desde código <code>async</code>. No es un ORM: <strong>tú escribes el SQL</strong>.
+<p><strong>sqlx</strong> es una biblioteca para hablar con una base de datos desde código <code>async</code>. No es un ORM: <strong>tú escribes el SQL</strong>.</p>
+<p>Que no sea un ORM significa que no hay clases que se conviertan solas en tablas: ves exactamente qué SQL se ejecuta.
 Sirve para PostgreSQL, MySQL y SQLite. Aquí se usa SQLite porque no hay que instalar ningún servidor: la base es un archivo.</p>
+<p>Un <strong>pool</strong> es un grupo de conexiones abiertas que se reutilizan. Abrir una conexión a la base cuesta tiempo.
+Con un pool, cada pedido toma una conexión libre, la usa y la devuelve, en vez de abrir y cerrar una cada vez.
+<code>max_connections(5)</code> pone el límite: si llegan más pedidos a la vez, esperan su turno.</p>
 <h3>Ejemplo mínimo</h3>
 <p><code>Cargo.toml</code> (sqlx 0.9; los nombres de las <code>features</code> están comprobados en su documentación):</p>
 <pre><code class="language-toml">sqlx = { version = &quot;0.9&quot;, features = [&quot;runtime-tokio&quot;, &quot;sqlite&quot;] }
@@ -2927,6 +3150,9 @@ el texto de conexión de SQLite (<code>sqlite:archivo.db?mode=rwc</code>) y la f
 <li><strong>El pool va en el estado.</strong> Sustituye al <code>Arc&lt;Mutex&lt;…&gt;&gt;</code> de la lección 8. El pool ya se puede clonar y compartir: no necesita <code>Mutex</code>.</li>
 <li><strong>Los errores, con <code>From</code>.</strong> Un <code>impl From&lt;sqlx::Error&gt; for ErrorApi</code> permite usar <code>?</code> en los manejadores. Responde 500 y guarda el detalle en el registro.</li>
 </ol>
+<p>Un ejemplo de por qué importa <code>bind</code>. Si armaras la consulta con <code>format!</code> y alguien enviara como título
+<code>x'); DELETE FROM tareas; --</code>, ese texto pasaría a ser parte del SQL y se ejecutaría. Con <code>bind</code>, la base recibe
+la consulta por un lado y el dato por otro: el dato nunca se ejecuta como código, diga lo que diga.</p>
 <pre><code class="language-rust">#[derive(Clone)]
 struct Estado {
     pool: sqlx::SqlitePool,
@@ -2946,6 +3172,9 @@ y un sistema de migraciones. Son su mayor ventaja. Déjalas para después del cu
 <p>Pasaste a <code>.bind()</code> un tipo que sqlx no sabe guardar. Otra vez <code>E0277</code>: busca qué tipo y qué trait. Se pasa campo por campo.</p>
 <p>Y uno que no es del compilador: al ejecutar, un error de «tabla no encontrada» o de columna mal escrita.
 Con <code>sqlx::query</code> el SQL es un texto: sus errores salen <strong>al ejecutar</strong>, no al compilar. Por eso hacen falta pruebas.</p>
+<p>Una prueba que crea la tabla, guarda una tarea y la vuelve a leer recorre todas las consultas en un segundo.
+Si escribiste mal una columna, falla ahí y no frente a un usuario. Es la red de seguridad que el compilador
+no puede darte cuando el SQL es un texto.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion10" data-sigue="leccion10-2" data-titulo="10 · Base de datos y despliegue (2/3)">
@@ -2956,7 +3185,7 @@ Con <code>sqlx::query</code> el SQL es un texto: sus errores salen <strong>al ej
 </section>
 <section id="leccion10-2">
 <h1>10. Base de datos y despliegue <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 21 de 22. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 21 de 22. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2993,6 +3222,9 @@ En el servidor no hace falta instalar Rust ni cargo.</p>
 </tr>
 </tbody>
 </table></div>
+<p>La diferencia de velocidad no es pequeña. En modo de desarrollo el compilador casi no optimiza, para que compilar sea rápido
+y depurar sea fácil. El mismo programa puede correr varias veces más rápido con <code>--release</code>.
+Por eso, nunca midas el rendimiento de tu API sin <code>--release</code>: estarías midiendo la versión lenta.</p>
 <p>Dos cuidados:</p>
 <ul>
 <li>El binario es para <strong>un sistema y un procesador</strong>. Compilado en Windows no corre en Linux. Lo más simple es compilar dentro de Docker.</li>
@@ -3005,6 +3237,9 @@ Eso se lee del entorno, no se escribe fijo:</p>
 let escucha = TcpListener::bind(&amp;direccion).await?;
 </code></pre>
 <p><code>unwrap_or_else</code> no es un <code>unwrap</code>: da un valor por defecto, no un panic. Las contraseñas y claves también van por entorno, nunca en el código.</p>
+<p>Es la idea de las aplicaciones de «doce factores»: el mismo binario sirve en tu máquina, en pruebas y en producción,
+y lo único que cambia son las variables de entorno. Así no hay que recompilar para cambiar un puerto,
+ni guardar una contraseña en git.</p>
 <h3>Imagen Docker pequeña</h3>
 <p>La idea es construir en <strong>dos etapas</strong>: una imagen grande con el compilador, y otra pequeña que solo recibe el binario.</p>
 <p><code>Dockerfile</code>:</p>
@@ -3035,6 +3270,9 @@ pero las etiquetas de Docker Hub cambian. Mira las vigentes en la página de cad
 <strong>la misma versión de Debian</strong>: si no, el binario puede no arrancar por una biblioteca del sistema distinta.</p>
 <p>La imagen final no tiene compilador ni código fuente. Solo el sistema mínimo y tu programa.
 Mira su tamaño con <code>docker images</code> y compáralo con una imagen de PHP, Python o Node con sus dependencias.</p>
+<p>La línea <code>USER nobody</code> hace que el programa no corra como administrador dentro del contenedor:
+si alguien encontrara un fallo en tu API, tendría muchos menos permisos para hacer daño.
+Y <code>.dockerignore</code> evita copiar <code>target/</code> a la etapa de compilación: pesa mucho y, de todos modos, se compila de cero adentro.</p>
 <p>Se puede ir más lejos: compilar de forma estática y usar una imagen vacía. Es un buen tema para después;
 búscalo en la documentación como «musl» y «FROM scratch».</p>
 <p>Para un servidor de verdad falta además el <strong>apagado ordenado</strong>: terminar los pedidos en curso antes de salir.
@@ -3044,6 +3282,8 @@ Axum lo ofrece junto a <code>axum::serve</code>. Compruébalo en la documentaci�
 <pre><code>error: the lock file Cargo.lock needs to be updated but --locked was passed to prevent this
 </code></pre>
 <p>Cambiaste <code>Cargo.toml</code> y no se actualizó <code>Cargo.lock</code>. Ejecuta <code>cargo check</code> en tu máquina y sube el <code>Cargo.lock</code> nuevo.</p>
+<p><code>--locked</code> está en el <code>Dockerfile</code> a propósito: hace que la compilación falle antes que usar versiones distintas de las que probaste.
+Es mejor un error claro al construir que una sorpresa en producción. Lo mismo vale para cualquier servidor que compile tu código.</p>
 <p>Al arrancar el contenedor, si el navegador no conecta: casi siempre el servidor escucha en <code>127.0.0.1</code> dentro del contenedor.
 Tiene que ser <code>0.0.0.0</code>.</p>
 
@@ -3056,7 +3296,7 @@ Tiene que ser <code>0.0.0.0</code>.</p>
 </section>
 <section id="leccion10-3">
 <h1>10. Base de datos y despliegue <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 22 de 22. Unos 3 minutos. Al final hay un examen corto.</p>
+<p class="cap-info">Capítulo 22 de 22. Unos 6 minutos. Al final hay un examen corto.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -3069,6 +3309,15 @@ Después hazlo en pasos pequeños: primero la conexión y la tabla, luego una ru
 usando una base en memoria. Sin unwrap fuera de las pruebas.</p>
 </blockquote>
 <p>Fíjate en dos cosas del pedido: le mandas <strong>leer la documentación de la versión</strong> antes de escribir, y le pides <strong>pasos pequeños</strong>.</p>
+<p>¿Por qué pasos pequeños? Porque un cambio grande, de veinte archivos de una vez, es casi imposible de revisar.
+Si algo falla, no sabes cuál de los cambios lo rompió. Con pasos pequeños, después de cada uno ejecutas las pruebas:
+si pasan, haces un commit y sigues; si fallan, el culpable está en las pocas líneas que acabas de cambiar.
+Es la misma idea que compilar seguido, desde la lección 1.</p>
+<p>Fíjate también en la base en memoria para las pruebas. SQLite permite una base que vive solo mientras corre el programa:
+cada prueba empieza con una base vacía y no deja archivos sueltos. Cómo se escribe la conexión para eso,
+compruébalo en la documentación de sqlx.</p>
+<p>Si el agente propone un ORM u otra biblioteca en lugar de sqlx, pregunta por qué. A veces hay buenos motivos,
+pero en este curso conviene ver el SQL.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li><code>cargo check</code>, <code>cargo clippy</code>, <code>cargo test</code>. Las siete pruebas de antes siguen pasando, sin haberlas cambiado.</li>
@@ -3079,6 +3328,9 @@ usando una base en memoria. Sin unwrap fuera de las pruebas.</p>
 <li><strong>Secretos</strong>: ¿hay alguna contraseña o clave en el código o en el <code>Dockerfile</code>? No debe.</li>
 <li><strong>Docker</strong>: construye la imagen y pruébala tú con <code>curl</code>. ¿El contenedor corre con un usuario sin privilegios?</li>
 </ul>
+<p>Esta lista resume todo el curso. Las pruebas, el <code>unwrap</code>, los <code>clone</code>, los secretos y la versión de cada biblioteca
+ya aparecieron en lecciones anteriores. Revisar el trabajo del agente no es desconfiar de él:
+es lo mismo que harías con el código de una persona que recién llega al equipo. Lee, pregunta lo que no entiendes y prueba tú.</p>
 <h2>Práctica</h2>
 <ol>
 <li>Copia <code>ejercicios/07-api</code> a tu carpeta de práctica y pásalo a SQLite, con el agente y en pasos pequeños.</li>
@@ -3086,6 +3338,12 @@ usando una base en memoria. Sin unwrap fuera de las pruebas.</p>
 <li>Compila con <code>--release</code> y compara el tamaño y la velocidad de arranque con la versión normal.</li>
 <li>Arma la imagen Docker, ejecútala y mira cuánto pesa.</li>
 </ol>
+<p>En el paso 2, no te conformes con que las pruebas pasen. Crea dos o tres tareas con <code>curl</code>, detén el servidor con Ctrl+C,
+arráncalo de nuevo y pide la lista. Si las tareas siguen ahí, la base guarda en el archivo.
+Si desaparecen, probablemente quedó conectada a una base en memoria también fuera de las pruebas.</p>
+<p>En el paso 3, mide el arranque con un reloj o con la orden <code>time</code> de tu terminal, si la tiene. Las dos versiones arrancan rápido,
+pero el binario de <code>--release</code> suele pesar menos y responder mucho más rápido cuando hay muchos pedidos.
+Anota los números: te servirán para comparar con lo que conoces de PHP, Python o Node.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li>Tus datos sobreviven a un reinicio.</li>
@@ -5107,7 +5365,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {"inicio":{"h":"1iadbza","a":"audio/inicio.mp3","d":601.39,"b":[0.0,5.33,9.96,26.86,35.5,37.85,52.94,68.71,71.35,84.05,92.74,106.54,125.52,127.44,133.56,141.17,149.42,156.43,158.83,173.38,175.42,185.81,195.74,203.47,213.55,221.78,231.94,242.69,252.89,262.99,272.18,279.0,284.11,303.5,305.98,314.16,324.48,339.41,345.84,352.66,354.53,361.25,371.02,381.79,391.99,400.78,408.48,418.56,428.3,438.55,447.29,457.56,466.73,480.14,482.57,486.48,491.98,500.57,511.06,519.7,521.57,526.42,529.51,534.79,538.99,542.93,546.41,550.73,561.1,563.66,566.54,569.28,579.26,581.14]},"ruta":{"h":"2lvr8n","a":"audio/ruta.mp3","d":514.9,"b":[0.0,3.74,17.71,19.85,35.02,43.18,50.83,59.09,61.15,69.02,79.13,87.24,97.63,107.5,118.78,130.06,140.14,148.39,153.5,155.88,162.17,167.86,174.77,181.9,188.93,194.78,200.62,207.31,214.39,220.13,226.15,230.93,237.22,242.33,245.14,252.53,260.54,268.54,276.48,283.97,287.47,292.1,300.1,307.75,312.96,319.66,328.06,332.14,338.71,344.95,350.5,354.91,361.61,374.95,378.58,384.55,396.86,400.03,408.79,416.83,420.17,427.27,432.29,442.22,445.32,452.74,454.68,459.6,466.1,469.51,473.35,477.38,482.21,486.96,489.07,494.3,502.25]},"leccion1":{"h":"1657hyw","a":"audio/leccion1.mp3","d":225.43,"b":[0.0,2.9,11.9,21.77,23.64,29.04,32.16,38.02,46.32,51.41,64.85,66.72,71.18,83.35,86.14,88.01,96.79,103.32,111.67,113.74,118.15,120.22,131.45,134.81,143.52,146.06,150.58,159.48,165.6,172.63,180.14,187.03,194.09,201.29,203.59,210.26,217.49]},"leccion1-2":{"h":"x71jkz","a":"audio/leccion1-2.mp3","d":189.98,"b":[0.0,3.86,12.82,15.67,21.17,25.61,30.94,34.66,41.38,48.12,60.91,63.24,70.92,83.78,86.04,97.66,99.86,107.09,112.54,117.29,126.74,128.62,132.36,142.73,148.34,152.4,154.27,156.79,161.98,166.82,170.54,172.85,177.24,183.07]},"leccion2":{"h":"lm3aph","a":"audio/leccion2.mp3","d":211.27,"b":[0.0,2.9,11.86,22.68,24.55,37.49,41.74,45.67,52.61,57.94,60.0,62.45,67.03,76.06,84.36,91.08,97.08,101.93,106.51,112.9,119.81,127.08,134.74,142.13,161.02,162.94,167.11,174.53,178.78,180.74,183.89,191.21,193.51,201.36,206.74]},"leccion2-2":{"h":"yjwasp","a":"audio/leccion2-2.mp3","d":180.91,"b":[0.0,3.86,12.91,15.77,18.94,33.79,36.46,46.13,49.39,65.5,67.75,79.63,86.64,88.85,95.69,101.59,108.58,118.06,119.93,134.04,135.91,138.34,144.46,149.38,153.22,155.52,165.07,173.9]},"leccion3":{"h":"1wm9fcb","a":"audio/leccion3.mp3","d":194.66,"b":[0.0,2.95,12.05,25.15,39.07,40.94,57.48,61.22,66.43,74.47,94.75,97.22,100.22,104.81,110.21,116.74,127.37,135.29,138.6,141.14,143.4,155.02,161.23,173.45,175.75,179.59,187.25]},"leccion3-2":{"h":"17trfbx","a":"audio/leccion3-2.mp3","d":237.67,"b":[0.0,4.01,13.06,16.68,28.94,32.21,36.65,46.22,55.58,70.78,74.5,82.78,87.58,91.58,95.52,98.83,104.64,118.56,121.97,129.84,137.33,141.58,149.3,153.22,174.26,178.58,195.02,210.72,213.02,219.89,227.86]},"leccion3-3":{"h":"1wnnc9m","a":"audio/leccion3-3.mp3","d":215.21,"b":[0.0,3.94,13.03,15.29,17.93,23.74,29.62,37.92,45.5,48.02,56.02,75.19,77.45,90.53,92.74,100.58,108.53,115.92,122.69,133.2,137.33,143.33,148.46,150.34,157.8,166.44,168.31,171.55,176.9,179.98,187.49,191.52,193.82,201.07,209.18]},"leccion4":{"h":"4cwl3e","a":"audio/leccion4.mp3","d":266.69,"b":[0.0,3.05,12.14,23.45,25.32,31.2,36.22,44.66,53.64,61.22,63.29,72.17,77.76,80.81,84.53,88.1,92.74,99.17,101.04,108.94,121.42,124.27,127.54,139.46,149.52,151.85,157.63,165.48,167.74,184.92,187.13,190.9,198.12,210.79,215.52,220.63,222.5,230.5,232.37,234.6,238.82,243.0,246.77,249.07,253.37,260.88]},"leccion5":{"h":"2fitmu","a":"audio/leccion5.mp3","d":175.25,"b":[0.0,3.48,12.55,22.27,24.14,30.53,35.26,42.07,49.85,66.84,68.9,72.29,74.16,84.53,97.3,99.74,104.47,114.02,116.76,121.01,128.47,134.57,140.78,147.79,154.1,157.8,160.1,164.5,169.15]},"leccion5-2":{"h":"aqm6xy","a":"audio/leccion5-2.mp3","d":209.47,"b":[0.0,4.44,13.42,15.72,29.33,31.73,38.33,45.7,55.27,58.13,61.75,67.3,71.04,78.26,81.38,93.91,96.17,114.58,116.78,120.55,128.66,139.37,147.43,153.41,162.58,164.45,171.55,173.42,177.34,180.43,184.66,188.45,190.75,195.38,202.54]},"leccion6":{"h":"1apm4ih","a":"audio/leccion6.mp3","d":183.77,"b":[0.0,4.75,13.73,24.22,32.78,34.66,41.33,50.95,53.26,58.15,64.25,69.89,78.07,86.52,94.63,96.82,104.23,114.31,119.59,127.7,129.67,134.54,140.69,148.73,154.08,163.63,165.94,169.22,176.93]},"leccion6-2":{"h":"uikwsc","a":"audio/leccion6-2.mp3","d":304.15,"b":[0.0,5.66,14.76,16.75,24.48,39.17,44.3,50.06,57.65,66.7,75.24,77.81,80.86,85.51,90.53,95.71,101.09,106.37,112.39,117.53,136.75,139.61,142.1,145.39,161.93,166.13,178.54,180.79,198.17,200.38,210.74,217.15,225.14,233.98,242.18,249.41,251.28,256.42,258.29,260.71,268.18,274.22,277.78,280.08,287.38,295.3]},"leccion7":{"h":"126u542","a":"audio/leccion7.mp3","d":238.2,"b":[0.0,3.5,12.53,23.26,25.13,40.85,48.0,58.32,67.15,71.14,73.2,75.26,93.6,96.96,102.31,105.0,108.12,115.44,122.95,131.88,139.25,148.46,151.63,158.71,161.9,168.02,174.94,180.72,188.86,211.03,213.34,219.62,230.81]},"leccion7-2":{"h":"hh93xg","a":"audio/leccion7-2.mp3","d":198.38,"b":[0.0,4.42,13.61,16.46,19.13,39.34,43.13,46.32,67.37,69.62,90.79,93.0,100.13,106.61,113.81,120.55,128.26,133.03,134.9,146.98,153.58,155.45,157.92,165.53,170.93,174.82,177.12,183.53,191.02]},"leccion8":{"h":"n82kb7","a":"audio/leccion8.mp3","d":222.65,"b":[0.0,2.9,12.0,24.79,35.33,37.2,43.9,47.04,53.5,58.8,68.38,74.98,82.97,85.03,87.1,90.46,99.62,111.43,113.3,115.27,121.85,126.67,137.66,146.04,153.72,161.42,179.23,187.78,189.74,195.07,205.8,208.1,212.18,217.7]},"leccion8-2":{"h":"1n9tlf9","a":"audio/leccion8-2.mp3","d":218.95,"b":[0.0,3.91,13.18,15.07,18.98,22.32,28.2,32.74,37.63,42.48,51.24,53.47,72.6,75.65,86.16,94.75,105.43,125.4,128.26,131.06,140.52,145.56,152.59,160.51,165.36,167.81,185.04,189.12,197.04,199.34,207.43,210.86]},"leccion8-3":{"h":"192k008","a":"audio/leccion8-3.mp3","d":208.99,"b":[0.0,3.86,13.25,15.5,37.01,40.2,60.46,65.71,67.92,73.03,85.66,93.65,102.98,111.19,120.31,123.65,125.52,131.06,135.19,141.22,148.56,162.89,164.76,167.88,170.71,175.27,182.45,186.07,188.38,195.43,204.24]},"leccion9":{"h":"i87sfs","a":"audio/leccion9.mp3","d":196.32,"b":[0.0,3.31,12.55,22.01,23.88,38.69,46.58,49.58,62.21,74.83,84.14,86.74,89.95,94.32,98.3,104.59,109.06,112.99,118.99,125.4,139.75,141.86,145.46,155.11,160.56,165.7,174.53,176.83,181.78,189.31]},"leccion9-2":{"h":"14jmwcz","a":"audio/leccion9-2.mp3","d":269.98,"b":[0.0,4.22,13.66,15.53,19.82,24.96,30.98,35.54,42.48,59.4,62.26,65.45,71.09,78.31,81.17,84.67,99.41,103.1,109.75,116.54,129.19,131.45,157.58,159.79,168.12,180.24,190.85,197.3,201.31,205.46,208.42,210.29,216.6,224.52,228.53,230.4,233.95,236.69,240.58,244.8,249.72,252.02,256.75,265.13]},"leccion10":{"h":"1xhcl72","a":"audio/leccion10.mp3","d":228.72,"b":[0.0,3.12,12.24,24.19,38.3,42.96,44.83,65.18,67.25,74.69,94.66,121.13,123.6,135.26,146.16,158.5,174.26,177.12,188.76,205.97,208.27,215.42,220.99]},"leccion10-2":{"h":"na5xns","a":"audio/leccion10-2.mp3","d":223.68,"b":[0.0,4.1,13.27,15.98,18.1,32.18,36.22,41.04,46.44,51.22,53.28,63.31,71.81,74.3,89.33,100.42,102.77,110.57,112.44,114.41,136.2,150.31,161.3,174.82,176.95,179.21,187.78,201.1,203.4,211.49,218.78]},"leccion10-3":{"h":"1tsseor","a":"audio/leccion10-3.mp3","d":176.74,"b":[0.0,4.08,11.81,14.06,46.42,54.26,56.47,64.63,73.61,82.7,86.62,93.0,99.86,107.76,109.63,118.08,123.26,128.64,132.98,134.86,137.81,141.07,145.18,150.0,156.29,158.59,163.94,170.28]},"ejercicios":{"h":"1lvo6fm","a":"audio/ejercicios.mp3","d":271.34,"b":[0.0,1.97,8.52,10.46,18.34,21.31,24.94,32.66,35.06,49.32,53.52,55.39,62.33,69.41,76.49,84.1,91.3,99.22,108.34,118.63,137.95,139.82,147.86,153.65,158.38,166.15,168.07,183.1,184.97,199.8,202.58,209.64,212.02,217.66,220.13,228.1,230.98,234.77,237.34,241.44,244.75,250.15,252.55,259.58,261.96]},"chuleta":{"h":"171thfz","a":"audio/chuleta.mp3","d":521.88,"b":[0.0,3.1,9.98,11.86,14.95,18.96,23.64,27.65,31.78,37.61,41.95,46.25,50.64,55.22,60.62,66.91,70.94,73.37,77.86,84.91,95.06,99.98,102.53,107.38,112.61,118.3,126.89,134.52,140.83,147.24,153.43,160.39,177.91,180.36,182.62,185.42,189.36,197.18,200.59,208.03,214.8,219.22,226.06,231.34,234.48,239.57,245.33,250.97,255.84,265.78,272.81,275.83,280.46,289.39,299.04,306.98,316.49,324.17,336.1,344.64,351.58,359.5,367.1,374.81,384.6,394.97,397.68,399.74,402.6,406.56,412.3,417.34,421.68,426.58,430.2,434.98,437.71,441.26,443.26,453.14,455.16,458.42,463.75,468.29,473.54,479.95,488.69,491.95,493.82,495.7,497.57,500.69,504.1,506.42,509.14,513.38,517.51]},"recursos":{"h":"1klcj26","a":"audio/recursos.mp3","d":305.3,"b":[0.0,1.9,11.74,14.09,19.13,34.61,42.82,51.12,64.08,77.86,86.45,88.39,91.7,95.11,101.57,106.56,111.22,115.73,117.82,121.13,130.25,136.42,144.05,149.18,155.3,159.43,167.5,174.62,177.14,180.46,188.64,191.21,197.54,205.9,212.64,215.86,220.87,229.9,241.87,249.12,255.77,261.46,268.27,273.5,279.62,288.19]},"progreso":{"h":"1q63ucv","a":"audio/progreso.mp3","d":190.01,"b":[0.0,1.87,8.16,10.15,13.92,18.41,22.46,28.94,30.86,34.56,40.97,44.21,48.0,49.99,56.98,64.32,66.26,73.44,78.91,80.88,87.29,91.46,93.48,99.36,105.29,107.26,111.77,115.97,120.34,122.3,126.84,128.71,136.34,139.01,141.7,144.31,147.05,149.86,152.59,155.4,158.11,161.18,167.5,170.14,172.78,175.2,181.73,183.62]}};</script>
+<script>window.GRABADO = {"inicio":{"h":"5nee87","a":"audio/inicio.mp3","d":601.39,"b":[0.0,5.33,9.96,26.86,35.5,37.85,52.94,68.71,71.35,84.05,92.74,106.54,125.52,127.44,133.56,141.17,149.42,156.43,158.83,173.38,175.42,185.81,195.74,203.47,213.55,221.78,231.94,242.69,252.89,262.99,272.18,279.0,284.11,303.5,305.98,314.16,324.48,339.41,345.84,352.66,354.53,361.25,371.02,381.79,391.99,400.78,408.48,418.56,428.3,438.55,447.29,457.56,466.73,480.14,482.57,486.48,491.98,500.57,511.06,519.7,521.57,526.42,529.51,534.79,538.99,542.93,546.41,550.73,561.1,563.66,566.54,569.28,579.26,581.14]},"ruta":{"h":"2lvr8n","a":"audio/ruta.mp3","d":514.9,"b":[0.0,3.74,17.71,19.85,35.02,43.18,50.83,59.09,61.15,69.02,79.13,87.24,97.63,107.5,118.78,130.06,140.14,148.39,153.5,155.88,162.17,167.86,174.77,181.9,188.93,194.78,200.62,207.31,214.39,220.13,226.15,230.93,237.22,242.33,245.14,252.53,260.54,268.54,276.48,283.97,287.47,292.1,300.1,307.75,312.96,319.66,328.06,332.14,338.71,344.95,350.5,354.91,361.61,374.95,378.58,384.55,396.86,400.03,408.79,416.83,420.17,427.27,432.29,442.22,445.32,452.74,454.68,459.6,466.1,469.51,473.35,477.38,482.21,486.96,489.07,494.3,502.25]},"leccion1":{"h":"gqjy9m","a":"audio/leccion1.mp3","d":287.3,"b":[0.0,2.9,11.98,21.84,23.71,29.11,32.23,38.09,46.39,51.48,64.92,98.28,100.15,104.62,116.78,119.57,121.44,130.22,136.75,145.1,158.18,160.25,164.66,166.73,177.96,181.32,190.03,192.58,197.09,205.99,212.11,219.14,226.66,233.54,240.6,247.8,263.16,265.46,272.14,279.36]},"leccion1-2":{"h":"3bsy9w","a":"audio/leccion1-2.mp3","d":290.9,"b":[0.0,3.86,12.86,15.72,21.22,25.66,30.98,34.7,41.42,48.17,60.96,75.7,99.12,101.45,109.13,121.99,150.07,157.94,160.2,171.82,193.54,195.74,202.97,208.42,213.17,222.62,227.66,229.54,233.28,243.65,249.26,253.32,255.19,257.71,262.9,267.74,271.46,273.77,278.16,283.99]},"leccion2":{"h":"1qyfs7e","a":"audio/leccion2.mp3","d":282.48,"b":[0.0,2.9,11.93,22.75,24.62,37.56,41.81,45.74,52.68,58.01,60.07,68.33,85.15,87.6,92.18,101.21,109.51,116.23,122.23,127.08,131.66,138.05,144.96,152.23,159.89,167.28,199.78,218.66,220.58,224.76,232.18,236.42,249.98,251.95,255.1,262.42,264.72,272.57,277.94]},"leccion2-2":{"h":"6ouque","a":"audio/leccion2-2.mp3","d":305.76,"b":[0.0,3.86,12.98,15.84,19.01,33.86,36.53,46.2,49.46,65.57,69.31,95.83,115.66,128.54,130.8,142.68,149.69,172.9,175.1,181.94,187.85,194.83,204.31,227.21,229.08,243.19,258.89,260.76,263.18,269.3,274.22,278.06,280.37,289.92,298.75]},"leccion3":{"h":"12cyuvn","a":"audio/leccion3.mp3","d":292.85,"b":[0.0,2.95,12.0,25.1,39.02,40.9,57.43,61.18,66.38,74.42,94.7,122.64,125.11,128.11,132.7,138.1,144.62,155.26,163.18,196.9,200.21,213.46,216.0,218.26,229.87,236.09,248.3,271.63,273.94,277.78,285.43]},"leccion3-2":{"h":"ortq3n","a":"audio/leccion3-2.mp3","d":296.04,"b":[0.0,4.01,13.03,16.66,28.92,32.18,36.62,46.2,55.56,70.75,86.52,90.24,98.52,111.46,116.26,120.26,124.2,127.51,133.32,147.24,150.65,158.52,166.01,170.26,177.98,181.06,191.54,195.46,216.5,220.82,237.26,253.39,269.09,271.39,278.26,286.22]},"leccion3-3":{"h":"1nfdeb1","a":"audio/leccion3-3.mp3","d":295.2,"b":[0.0,3.94,13.08,15.34,17.98,23.78,29.66,37.97,45.55,72.34,85.82,88.34,96.34,115.51,137.98,140.23,153.31,155.52,163.37,171.31,178.7,185.47,195.98,200.11,206.11,211.25,228.46,230.33,237.79,246.43,248.3,251.54,256.9,259.97,267.48,271.51,273.82,281.06,289.18]},"leccion4":{"h":"lbn9up","a":"audio/leccion4.mp3","d":303.62,"b":[0.0,3.05,12.12,23.42,25.3,31.18,36.19,44.64,53.62,61.2,63.26,72.14,77.74,80.78,84.5,88.08,92.71,99.14,101.02,108.91,121.39,139.44,158.35,161.21,164.47,176.4,186.46,188.78,194.57,202.42,204.67,221.86,224.06,227.83,235.06,247.73,252.46,257.57,259.44,267.43,269.3,271.54,275.76,279.94,283.7,286.01,290.3,297.82]},"leccion5":{"h":"5jrpfr","a":"audio/leccion5.mp3","d":288.38,"b":[0.0,3.48,12.65,22.37,24.24,30.62,35.35,42.17,49.94,66.94,89.18,91.25,98.5,101.88,120.72,122.59,132.96,145.73,164.93,167.38,172.1,181.66,208.46,211.2,215.45,222.91,229.01,235.22,242.23,248.54,252.24,270.94,273.24,277.63,282.29]},"leccion5-2":{"h":"5s7444","a":"audio/leccion5-2.mp3","d":292.13,"b":[0.0,4.44,13.46,15.77,29.38,31.78,38.38,45.74,55.32,75.58,91.9,94.75,98.38,103.92,107.66,114.89,118.01,130.54,151.68,153.94,172.34,174.55,178.32,186.43,197.14,205.2,211.18,220.34,245.23,247.1,254.21,256.08,259.99,263.09,267.31,271.1,273.41,278.04,285.19]},"leccion6":{"h":"1gw7wbi","a":"audio/leccion6.mp3","d":286.87,"b":[0.0,4.75,13.85,24.34,32.9,34.78,41.45,51.07,76.37,92.16,94.46,99.36,105.46,111.1,119.28,127.73,135.84,138.02,145.44,155.52,160.8,182.3,190.42,206.26,208.22,213.1,219.24,227.28,232.63,242.18,266.74,269.04,272.33,280.03]},"leccion6-2":{"h":"uikwsc","a":"audio/leccion6-2.mp3","d":304.15,"b":[0.0,5.66,14.76,16.75,24.48,39.17,44.3,50.06,57.65,66.7,75.24,77.81,80.86,85.51,90.53,95.71,101.09,106.37,112.39,117.53,136.75,139.61,142.1,145.39,161.93,166.13,178.54,180.79,198.17,200.38,210.74,217.15,225.14,233.98,242.18,249.41,251.28,256.42,258.29,260.71,268.18,274.22,277.78,280.08,287.38,295.3]},"leccion7":{"h":"1m0auko","a":"audio/leccion7.mp3","d":294.96,"b":[0.0,3.5,12.58,23.3,25.18,40.9,48.05,58.37,67.2,71.18,73.25,75.31,93.65,97.01,102.36,123.86,126.55,129.67,136.99,144.5,153.43,160.8,170.02,184.92,188.09,195.17,198.36,204.48,211.39,217.18,225.31,245.62,267.79,270.1,276.38,287.57]},"leccion7-2":{"h":"1rf50ne","a":"audio/leccion7-2.mp3","d":295.61,"b":[0.0,4.42,13.66,16.51,19.18,39.38,56.23,60.02,79.97,83.16,104.21,131.38,133.63,154.8,162.12,164.33,171.46,177.94,185.14,191.88,199.58,204.36,230.26,232.13,244.2,250.8,252.67,255.14,262.75,268.15,272.04,274.34,280.75,288.24]},"leccion8":{"h":"1typqbs","a":"audio/leccion8.mp3","d":290.38,"b":[0.0,2.9,12.05,24.84,35.38,37.25,43.94,47.09,53.54,58.85,68.42,75.02,83.02,105.86,107.93,109.99,113.35,122.52,134.33,136.2,154.34,156.31,162.89,167.71,178.7,187.08,194.76,202.46,220.27,236.18,244.73,246.7,252.02,262.75,273.53,275.83,279.91,285.43]},"leccion8-2":{"h":"x21bei","a":"audio/leccion8-2.mp3","d":294.19,"b":[0.0,3.91,13.22,15.12,19.03,22.37,28.25,32.78,37.68,42.53,51.29,73.22,75.46,94.58,97.63,108.14,116.74,127.42,134.11,154.08,174.22,177.07,179.88,189.34,194.38,201.41,209.33,214.18,216.62,231.07,248.3,252.38,260.3,272.28,274.58,282.67,286.1]},"leccion8-3":{"h":"5rb743","a":"audio/leccion8-3.mp3","d":289.2,"b":[0.0,3.86,13.3,15.55,37.06,40.25,60.5,65.76,86.86,104.54,106.75,111.86,124.49,132.48,141.82,150.02,159.14,162.48,181.97,183.84,189.38,193.51,199.54,206.88,215.9,230.23,243.1,244.97,248.09,250.92,255.48,262.66,266.28,268.58,275.64,284.45]},"leccion9":{"h":"qt4jqd","a":"audio/leccion9.mp3","d":297.26,"b":[0.0,3.31,12.6,22.06,23.93,38.74,46.63,49.63,62.26,74.88,93.46,102.77,105.36,108.58,112.94,116.93,123.22,127.68,131.62,137.62,144.02,168.41,182.76,204.31,206.42,210.02,219.67,225.12,230.26,247.18,266.64,275.47,277.78,282.72,290.26]},"leccion9-2":{"h":"1nommow","a":"audio/leccion9-2.mp3","d":291.82,"b":[0.0,4.22,13.63,15.5,19.8,24.94,30.96,35.52,42.46,59.38,62.23,65.42,71.06,78.29,100.15,103.01,106.51,121.25,124.94,131.59,138.38,151.03,153.29,179.42,181.63,189.96,202.08,212.69,219.14,223.15,227.3,230.26,232.13,238.44,246.36,250.37,252.24,255.79,258.53,262.42,266.64,271.56,273.86,278.59,286.97]},"leccion10":{"h":"1a6eq1j","a":"audio/leccion10.mp3","d":297.5,"b":[0.0,3.12,12.24,24.19,38.3,42.96,44.83,54.53,73.42,95.81,97.87,105.31,125.28,151.75,154.22,165.89,176.78,189.12,210.22,225.98,228.84,240.48,257.69,274.75,277.06,284.21,289.78]},"leccion10-2":{"h":"j4u70r","a":"audio/leccion10-2.mp3","d":296.18,"b":[0.0,4.1,13.32,16.03,18.14,32.23,36.26,41.09,46.49,51.26,72.67,74.74,84.77,93.26,95.76,110.78,121.87,136.87,139.22,147.02,148.9,150.86,172.66,186.77,206.78,217.78,231.29,233.42,235.68,244.25,260.28,273.6,275.9,283.99,291.29]},"leccion10-3":{"h":"knaeas","a":"audio/leccion10-3.mp3","d":299.09,"b":[0.0,4.08,11.78,14.04,46.39,54.24,81.84,99.62,111.55,113.76,121.92,130.9,139.99,143.9,150.29,157.15,165.05,187.27,189.14,197.59,202.78,208.15,212.5,234.65,255.34,257.21,260.16,263.42,267.53,272.35,278.64,280.94,286.3,292.63]},"ejercicios":{"h":"1lvo6fm","a":"audio/ejercicios.mp3","d":271.34,"b":[0.0,1.97,8.52,10.46,18.34,21.31,24.94,32.66,35.06,49.32,53.52,55.39,62.33,69.41,76.49,84.1,91.3,99.22,108.34,118.63,137.95,139.82,147.86,153.65,158.38,166.15,168.07,183.1,184.97,199.8,202.58,209.64,212.02,217.66,220.13,228.1,230.98,234.77,237.34,241.44,244.75,250.15,252.55,259.58,261.96]},"chuleta":{"h":"171thfz","a":"audio/chuleta.mp3","d":521.88,"b":[0.0,3.1,9.98,11.86,14.95,18.96,23.64,27.65,31.78,37.61,41.95,46.25,50.64,55.22,60.62,66.91,70.94,73.37,77.86,84.91,95.06,99.98,102.53,107.38,112.61,118.3,126.89,134.52,140.83,147.24,153.43,160.39,177.91,180.36,182.62,185.42,189.36,197.18,200.59,208.03,214.8,219.22,226.06,231.34,234.48,239.57,245.33,250.97,255.84,265.78,272.81,275.83,280.46,289.39,299.04,306.98,316.49,324.17,336.1,344.64,351.58,359.5,367.1,374.81,384.6,394.97,397.68,399.74,402.6,406.56,412.3,417.34,421.68,426.58,430.2,434.98,437.71,441.26,443.26,453.14,455.16,458.42,463.75,468.29,473.54,479.95,488.69,491.95,493.82,495.7,497.57,500.69,504.1,506.42,509.14,513.38,517.51]},"recursos":{"h":"1klcj26","a":"audio/recursos.mp3","d":305.3,"b":[0.0,1.9,11.74,14.09,19.13,34.61,42.82,51.12,64.08,77.86,86.45,88.39,91.7,95.11,101.57,106.56,111.22,115.73,117.82,121.13,130.25,136.42,144.05,149.18,155.3,159.43,167.5,174.62,177.14,180.46,188.64,191.21,197.54,205.9,212.64,215.86,220.87,229.9,241.87,249.12,255.77,261.46,268.27,273.5,279.62,288.19]},"progreso":{"h":"1q63ucv","a":"audio/progreso.mp3","d":190.01,"b":[0.0,1.87,8.16,10.15,13.92,18.41,22.46,28.94,30.86,34.56,40.97,44.21,48.0,49.99,56.98,64.32,66.26,73.44,78.91,80.88,87.29,91.46,93.48,99.36,105.29,107.26,111.77,115.97,120.34,122.3,126.84,128.71,136.34,139.01,141.7,144.31,147.05,149.86,152.59,155.4,158.11,161.18,167.5,170.14,172.78,175.2,181.73,183.62]}};</script>
 <script>window.CAPITULOS = {"clave": "rust-capitulos", "requisitos": {"leccion1-2": "leccion1", "leccion2": "leccion1-2", "leccion2-2": "leccion2", "leccion3": "leccion2-2", "leccion3-2": "leccion3", "leccion3-3": "leccion3-2", "leccion4": "leccion3-3", "leccion5": "leccion4", "leccion5-2": "leccion5", "leccion6": "leccion5-2", "leccion6-2": "leccion6", "leccion7": "leccion6-2", "leccion7-2": "leccion7", "leccion8": "leccion7-2", "leccion8-2": "leccion8", "leccion8-3": "leccion8-2", "leccion9": "leccion8-3", "leccion9-2": "leccion9", "leccion10": "leccion9-2", "leccion10-2": "leccion10", "leccion10-3": "leccion10-2"}};</script>
 <script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
 //

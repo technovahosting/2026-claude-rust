@@ -45,6 +45,10 @@ async fn ver(State(estado): State<Estado>, Path(id): Path<u64>) -> Result<Json<T
 Lee la última línea paso a paso: busca (`find` da un `Option<&Tarea>`), copia la tarea encontrada (`cloned`),
 la envuelve en `Json` (`map`) y convierte el `None` en error (`ok_or`).
 
+Fíjate en el orden: primero `cloned` y después la respuesta. La tarea encontrada es un préstamo de algo que está
+dentro del candado, y el candado se suelta al terminar la función. Por eso hay que copiarla antes de que salga.
+Es el mismo motivo del `clone()` de `listar` en la lección 8.
+
 El `match` del error no tiene `_`. Si mañana añades una variante, el compilador te obliga a decidir su código HTTP.
 
 ## Qué código para cada cosa
@@ -59,9 +63,17 @@ El `match` del error no tiene `_`. Si mañana añades una variante, el compilado
 | El JSON se entiende, pero los datos no valen | 422 |
 | Falló algo nuestro (la base de datos, un fallo del programa) | 500 |
 
+¿400 o 422? La diferencia es sutil, y no todas las API la usan igual. 400 dice «no entiendo lo que mandaste»:
+un JSON roto, por ejemplo. 422 dice «te entiendo, pero lo que pides no vale»: un título vacío, una fecha en el pasado.
+Lo importante es elegir un criterio y usarlo igual en toda la API.
+
 Los rechazos de los extractores (JSON mal escrito, campo que falta, ruta con letras donde va un número)
 los responde Axum con sus propios códigos. Mira cuáles en la página de extractores de [recursos](recursos.md)
 y pruébalos con `curl`.
+
+Por ejemplo, en axum 0.8: si el cuerpo no es JSON válido, responde 400; si es JSON pero le falta un campo, 422;
+y si falta la cabecera `Content-Type: application/json`, 415. Compruébalo en la documentación de tu versión,
+porque estos detalles pueden cambiar.
 
 ## Errores de dentro
 
@@ -93,6 +105,13 @@ impl From<std::io::Error> for ErrorApi {
     }
 }
 ```
+
+Con ese `impl`, una línea como `std::fs::read_to_string(ruta)?` dentro de un manejador que devuelve `Result<_, ErrorApi>`
+ya compila: si falla, `?` llama a `from`, el error se convierte en `Interno` y el cliente recibe un 500.
+
+¿Por qué no enviar el detalle al cliente? Porque un mensaje como «no se pudo abrir el archivo de clientes en tal carpeta»
+le cuenta a cualquiera cómo está armado tu servidor. Además, al cliente no le sirve: no puede arreglarlo.
+Lo que necesita saber es que el fallo no fue suyo y que puede intentarlo más tarde.
 
 En un proyecto real, en lugar de `eprintln!` se usa una biblioteca de registro como `tracing`. Queda fuera de este curso.
 
@@ -140,6 +159,10 @@ Qué probar, por cada ruta:
 - El caso bueno: código y cuerpo.
 - Cada error que puede dar: un 404, un 422.
 - Que el cambio **queda guardado**: después de crear, pedirlo; después de borrar, que dé 404.
+
+Ponle a cada prueba un nombre que diga qué comprueba, como `tarea_inexistente_da_404`. Cuando falle dentro de unos meses,
+el nombre te dirá qué se rompió antes de leer el código. Y cada prueba arma su propia aplicación con `app()`:
+cargo ejecuta las pruebas en paralelo, así que ninguna debe depender de lo que dejó otra.
 
 ## El error típico del compilador
 

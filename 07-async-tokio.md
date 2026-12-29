@@ -51,6 +51,10 @@ async fn main() {
 
 `#[tokio::main]` arranca el motor y ejecuta tu `main` dentro.
 
+Fíjate en los números del ejemplo. Con dos `.await` seguidos, el pan no empieza hasta que termina el café: 200 más 300.
+Con `join!` los dos esperan al mismo tiempo, y el total es lo que tarda el más lento.
+Es como en una cocina: no hace falta mirar el agua hasta que hierva para poner el pan a tostar.
+
 ## Las cuatro piezas que usarás
 
 | Pieza | Qué hace |
@@ -61,6 +65,9 @@ async fn main() {
 | `tokio::time::timeout(d, futuro)` | Espera, pero con un límite de tiempo |
 
 Con Axum casi no llamarás a `spawn`: Axum lanza una tarea por cada conexión. Tú escribes funciones `async` y pones `.await`.
+
+Una diferencia entre `join!` y `spawn`: con `join!`, los futuros avanzan dentro de la misma tarea, y si esa tarea se cancela,
+se cancelan con ella. Con `spawn`, la tarea nueva sigue sola aunque nadie espere su resultado.
 
 ## Dos reglas para no romper el servidor
 
@@ -73,6 +80,10 @@ Con Axum casi no llamarás a `spawn`: Axum lanza una tarea por cada conexión. T
 | Un cálculo largo | `tokio::task::spawn_blocking` |
 
 Si bloqueas, ese hilo deja de atender a todos los demás. No da error: el servidor se vuelve lento.
+
+Un ejemplo para verlo: un servidor con cuatro hilos y cuatro pedidos que llaman a `std::thread::sleep` durante un segundo.
+En ese segundo no queda ningún hilo libre, y el quinto pedido espera aunque sea el más simple de todos.
+Con `tokio::time::sleep`, los cuatro esperan sin ocupar ningún hilo.
 
 **Cuidado con los candados.** Para compartir datos entre tareas se usa `Arc<Mutex<...>>` (lección 8).
 Hay dos `Mutex`: el de `std::sync` y el de `tokio::sync`. Regla simple para este curso:
@@ -105,11 +116,19 @@ Léelo: `impl Future<Output = String>` significa «un futuro que dará un `Strin
 Si no usas el valor para nada, no hay error: solo un aviso, «unused implementer of `Future` that must be used»,
 y la tarea **nunca se ejecuta**. No dejes pasar los avisos.
 
+Esto es distinto de JavaScript. Allí una promesa empieza a trabajar apenas la creas, aunque nadie la espere.
+En Rust, un futuro es una receta: describe el trabajo, pero no lo hace hasta que alguien lo espera con `.await`
+o lo entrega al motor con `spawn`.
+
 **Dos: `.await` fuera de una función `async`.**
 
 ```
 error[E0728]: `await` is only allowed inside `async` functions and blocks
 ```
+
+Pasa cuando escribes `.await` en una función normal, por ejemplo en un `main` sin `#[tokio::main]`.
+El arreglo es marcar la función con `async`. Ojo: entonces quien la llama también tiene que esperarla.
+`async` se contagia hacia arriba hasta llegar al motor, que en Axum ya está puesto.
 
 **Tres: el más largo de todos.**
 
@@ -124,11 +143,18 @@ Asusta, pero se lee como cualquier `E0277`. Busca **qué tipo** (`MutexGuard`) y
 La nota dice dónde: el candado de `std` sigue tomado al llegar a un `.await`.
 Arreglo: soltar el candado antes del `.await` (cerrando un bloque `{ }`), o usar el `Mutex` de Tokio.
 
+¿Por qué pasa? Tokio puede mover una tarea de un hilo a otro cada vez que llega a un `.await`.
+Todo lo que la tarea guarda en ese momento tiene que poder viajar entre hilos, es decir, ser `Send`.
+El candado de `std` no lo es: lo tiene que soltar el mismo hilo que lo tomó. Por eso el compilador se niega.
+En otros lenguajes lo descubrirías con un servidor colgado; aquí aparece al compilar.
+
 ## Pídeselo al agente
 
 > Escribe una función async que reciba una lista de milisegundos, lance una tarea de Tokio por cada uno
 > que espere ese tiempo, y devuelva cuántas terminaron antes de 1 segundo. Sin unwrap. Con una prueba
 > que use #[tokio::test(start_paused = true)] y explícame qué hace start_paused.
+
+Fíjate en que el pedido termina con una pregunta: así el agente no solo escribe, también te explica algo nuevo.
 
 ## Revisa lo que hizo
 
@@ -138,6 +164,10 @@ Arreglo: soltar el candado antes del `.await` (cerrando un bloque `{ }`), o usar
 - ¿Qué hace con el `Result` de un handle? Un `unwrap()` ahí detiene todo si una tarea falla.
 - ¿Añadió `features = ["full"]`? Para aprender está bien. Pregunta cuáles usa de verdad.
 - ¿Puso `async` en funciones que no esperan nada? Sobra.
+
+La pregunta del bucle merece un ejemplo. `for ms in lista { esperar(ms).await; }` espera cada tarea antes de empezar la siguiente:
+tres esperas de un segundo tardan tres segundos. Si las tareas no dependen unas de otras, se pueden lanzar todas con `spawn`
+y después esperar sus handles: el total baja a un segundo. Las pruebas del ejercicio miden justo esa diferencia.
 
 ## Práctica
 

@@ -15,6 +15,11 @@ Rust se instala con **rustup**. Rustup trae tres cosas:
 Si vienes de otro lenguaje: `cargo` hace lo que hacen `composer`, `pip` o `npm`, y además compila y prueba.
 Una biblioteca en Rust se llama **crate**. Se publican en crates.io.
 
+Rust es un lenguaje **compilado**. En PHP, Python o JavaScript, un programa lee tu código y lo ejecuta línea por línea.
+En Rust, primero el compilador revisa el programa entero y lo convierte en un ejecutable. Recién después se ejecuta.
+Esa revisión es la gran ayuda del lenguaje: muchos fallos que en otros lenguajes aparecen en producción, en Rust aparecen al compilar.
+Piensa en la revisión de los planos antes de construir una casa: tarda un poco al principio, pero evita derribar paredes después.
+
 ## Instalar
 
 1. Entra en [rustup.rs](https://rustup.rs/) y sigue las instrucciones de tu sistema.
@@ -37,6 +42,9 @@ rustup component add clippy rustfmt
 ```
 
 En tu editor, instala la extensión **rust-analyzer**. Muestra los errores mientras escribes y los tipos de cada variable.
+
+Con rust-analyzer, el editor subraya lo que no compila antes de que ejecutes nada, y al pasar el ratón sobre una variable
+te dice su tipo. Para quien empieza, es como tener al compilador sentado al lado.
 
 ## Ejemplo mínimo
 
@@ -91,6 +99,9 @@ fn main() {
 
 La carpeta `target/` es donde cargo deja lo compilado. Pesa mucho y no se sube a git.
 
+Un ritmo que funciona: escribes unas pocas líneas, ejecutas `cargo check`, lees lo que diga y sigues.
+No esperes a tener cien líneas para compilar. Cuantas menos líneas cambiaste, más fácil es encontrar el error.
+
 <!-- capitulo -->
 
 ## El error típico del compilador
@@ -122,6 +133,13 @@ Cómo se lee **cualquier** error de Rust, siempre en este orden:
 Si no lo entiendes: `rustc --explain E0425` muestra la explicación larga.
 El texto exacto de los mensajes cambia un poco entre versiones. El código no cambia.
 
+Muchas veces salen varios errores juntos. Arregla **siempre el primero** y vuelve a compilar.
+Un solo fallo, como una llave sin cerrar, puede provocar diez mensajes más abajo que desaparecen solos al arreglar el primero.
+
+No todo lo que muestra el compilador es un error. Los mensajes que empiezan con `warning` son **avisos**:
+el programa compila igual, pero algo merece una mirada. Por ejemplo, una variable que nunca usas.
+No los ignores: el aviso de hoy suele ser el error de mañana. En este curso, el código está bien cuando no queda ningún aviso.
+
 ## Trabajar con el agente
 
 En este curso trabajas con Claude Code. La forma de instalarlo cambia: compruébala en su
@@ -141,10 +159,21 @@ El agente lo lee al empezar. Este texto sirve de base:
 - Si te pido una explicación, no cambies archivos.
 ```
 
+Cada regla tiene un motivo. Las tres órdenes de cargo obligan al agente a probar lo que escribe, en vez de suponer que funciona.
+`unwrap()` hace que el programa se detenga si algo falla: lo verás en la lección 5.
+Un `clone()` puesto solo para que compile esconde un problema de diseño que conviene entender.
+Y la última regla evita una sorpresa común: preguntas algo y el agente, con buena intención, ya cambió tres archivos.
+
+El archivo crece contigo. Si el agente repite un error, escribe una regla nueva para que no vuelva a pasar.
+
 ## Pídeselo al agente
 
 > Crea un programa de consola en Rust que pida un nombre por teclado y salude. Sin dependencias.
 > Explica cada línea que no sea obvia para alguien que viene de Python.
+
+Fíjate en la segunda frase del pedido. Decirle al agente de qué lenguaje vienes cambia sus explicaciones:
+comparará con lo que ya conoces en vez de explicarte desde cero qué es una variable. Cuanto más contexto le das,
+más útil es la respuesta. Y si una explicación te parece demasiado larga o demasiado corta, díselo: se adapta.
 
 ## Revisa lo que hizo
 
@@ -152,6 +181,8 @@ El agente lo lee al empezar. Este texto sirve de base:
 - ¿Hay algún `unwrap()`? Pregunta qué pasa si falla y qué otra forma hay.
 - ¿Añadió algo a `[dependencies]`? No debía.
 - ¿Entiendes cada línea? La que no, se la preguntas. Si la respuesta no convence, mira la biblioteca estándar.
+
+Esta lista vuelve en todas las lecciones, cada vez un poco más larga.
 
 ## Práctica
 

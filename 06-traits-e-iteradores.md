@@ -24,6 +24,14 @@ impl Describir for Libro {
 
 Ya usaste traits sin saberlo: `Debug`, `Clone`, `PartialEq` y `Copy` lo son. `#[derive(...)]` escribe el `impl` por ti.
 
+¿Para qué sirve? Para escribir código que funcione con cualquier tipo que cumpla la promesa. Una función que necesita
+«algo que se pueda describir» no tiene que conocer `Libro`, ni `Pelicula`, ni lo que inventes mañana: le basta
+con que implementen `Describir`. A diferencia de la herencia, aquí no hay una clase madre. Cada tipo dice por su cuenta
+qué traits cumple, y puede cumplir muchos a la vez.
+
+Un trait también puede traer métodos ya escritos, con un cuerpo por defecto. Quien lo implementa los recibe gratis.
+Así funcionan los iteradores del próximo capítulo: se implementa un solo método, `next`, y se reciben decenas más.
+
 Los que verás con Axum:
 
 | Trait | Qué promete | Dónde aparece |
@@ -54,7 +62,15 @@ where
     T: PartialOrd + Copy,
 ```
 
+`PartialOrd + Copy` significa que hacen falta las dos condiciones: que el tipo se pueda comparar con `<` y `>`, y que se copie solo.
+Con `+` se suman condiciones. Si una firma de la documentación te parece ilegible, léela por partes:
+primero el nombre, después qué recibe, qué devuelve y, por último, qué exige a cada tipo.
+
 Con esto ya puedes leer firmas de la documentación. Escribir genéricos propios casi no hará falta en este curso.
+
+Cuando un error diga «the trait bound ... is not satisfied», casi siempre significa esto: pasaste un tipo que no cumple
+la condición escrita entre `< >` o en el `where`. La salida es implementar ese trait para tu tipo, muchas veces con un `derive`,
+o pasar otro tipo.
 
 ## Colecciones
 
@@ -80,6 +96,10 @@ let edad = edades.get("Ana");         // Option<&u32>
 ```
 
 Fíjate: `get` devuelve `Option`. `lista[10]` detiene el programa si no existe. En un servidor, usa `get`.
+
+Un detalle de `HashMap`: no guarda ningún orden. Si lo recorres en dos ejecuciones distintas, los pares pueden salir en otro orden.
+Si necesitas orden por clave, existe `BTreeMap`, que se usa igual. Y la línea con `entry` hace en un paso
+«busca a Luz; si no está, ponla con cero; luego súmale uno». Es la forma corta de contar apariciones.
 
 <!-- capitulo -->
 

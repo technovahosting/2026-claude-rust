@@ -13,7 +13,7 @@ Es para quien ya programa en PHP, Python o JavaScript y nunca usó Rust. No se d
 Abre `index.html` en el navegador: tiene todas las lecciones, **narración guiada** (te lee la página en voz alta),
 música de fondo opcional, un temporizador de estudio y casillas de progreso. Funciona sin internet.
 
-Cada lección está partida en **capítulos de unos 4 minutos**. Al final de cada capítulo hay un examen de tres
+Cada lección está partida en **capítulos de unos 5 minutos**. Al final de cada capítulo hay un examen de tres
 preguntas: el capítulo siguiente se abre cuando las aciertas todas. Si fallas, un botón te lleva a la parte que lo explica.
 
 ## Por qué aprender Rust ahora

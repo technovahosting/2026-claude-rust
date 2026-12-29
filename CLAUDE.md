@@ -20,11 +20,12 @@ Es para quien programa en PHP, Python o JavaScript y nunca usó Rust.
 | `generar_audio.py`, `audio/` | Graba la narración con edge-tts (envía el texto de las lecciones a ese servicio). Voz `es-MX-DaliaNeural`. Si cambia un texto narrado: `python generar_audio.py` y subir `audio/` (caché en `.cache-voz/`, que no se sube) |
 | `musica.js`, `musica/` | Música opcional: pistas libres (CC BY 4.0, ver `musica/CREDITOS.md`), música generada o YouTube |
 | `estudio.js` | Temporizador de estudio (botón «Estudiar»): bloques de 25, 30 o 45 minutos |
-| `capitulos.py`, `capitulos.js`, `examenes.json` | Capítulos de unos 4 minutos: cada lección se parte donde tenga `<!-- capitulo -->` (`leccion3`, `leccion3-2`…). Cada capítulo lleva arriba «Escuchar el capítulo» y «Música de fondo», y al final el examen de `examenes.json` (3 preguntas con `repaso`: título de la parte que lo explica). El siguiente capítulo no se abre hasta acertarlas todas. `capitulos.js` es el mismo archivo en todos los cursos |
+| `capitulos.py`, `capitulos.js`, `examenes.json` | Capítulos de unos 5 minutos: cada lección se parte donde tenga `<!-- capitulo -->` (`leccion3`, `leccion3-2`…). Cada capítulo lleva arriba «Escuchar el capítulo» y «Música de fondo», y al final el examen de `examenes.json` (3 preguntas con `repaso`: título de la parte que lo explica). El siguiente capítulo no se abre hasta acertarlas todas. `capitulos.js` es el mismo archivo en todos los cursos |
 
 ## Reglas
 
-- Capítulos: si uno pasa de 5 minutos narrado (lo dice `generar_audio.py`), agregar una marca `<!-- capitulo -->`
+- Capítulos: unos 5 minutos narrados cada uno (lo dice `generar_audio.py`). Si uno baja de 4, ampliar la explicación
+  (ejemplos, comparaciones, errores comunes); si pasa de 6, agregar una marca `<!-- capitulo -->`
   antes de un `##` y escribir el examen del capítulo nuevo en `examenes.json`. Cada `repaso` debe ser el comienzo
   de un título de ese capítulo. Probar en Chrome sin ventana: candado, repaso al fallar, desbloqueo y audio grabado.
 - Después de cambiar un `.md` o algo de `ejercicios/`: `python generar_html.py` y subir también `index.html`

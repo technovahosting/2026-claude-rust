@@ -19,6 +19,11 @@ Piensa en un libro. Tiene un dueño. El dueño puede **regalarlo** (mover): ya n
 Puede **prestarlo para leer** a varias personas a la vez. O puede **prestarlo para escribir en él** a una sola persona,
 y mientras tanto nadie más lo lee. Y un préstamo no puede durar más que el libro.
 
+¿Por qué tanto trabajo? Porque los dos caminos de siempre tienen un costo. Liberar la memoria a mano, como en C,
+provoca fallos graves cuando alguien se olvida o libera dos veces. Un recolector de basura evita esos fallos,
+pero gasta tiempo y memoria mientras el programa corre. Rust toma lo mejor de los dos: la memoria se libera sola,
+en el momento exacto, y el costo se paga una sola vez, al compilar.
+
 ## Parte 1: mover
 
 ```rust
@@ -53,6 +58,12 @@ Cómo leerlo, de arriba abajo:
 
 En otros lenguajes, `b = a` deja dos nombres para el mismo dato. En Rust, no: deja uno.
 
+¿Por qué mover y no copiar? Un `String` guarda sus letras en otra parte de la memoria; la variable solo tiene
+la dirección, el largo y la capacidad. Si `b = a` copiara solo esa dirección, habría dos dueños del mismo texto,
+y al cerrarse la llave los dos intentarían liberarlo. Liberar dos veces es justo el fallo que Rust quiere impedir.
+Copiar todas las letras, en cambio, sería lento sin que nadie lo pidiera. Por eso Rust elige lo tercero:
+el valor cambia de dueño y el anterior queda vacío.
+
 **Pasar un valor a una función también lo mueve:**
 
 ```rust
@@ -64,6 +75,9 @@ let saludo = String::from("hola");
 imprimir(saludo);
 imprimir(saludo);                  // error E0382: use of moved value
 ```
+
+La función se quedó con el texto y lo liberó al terminar. Para usar `saludo` otra vez, la función tendría que
+devolverlo o, mejor, pedirlo prestado. Eso viene en la parte 3.
 
 ## Parte 2: copiar
 
@@ -82,6 +96,10 @@ y las tuplas hechas solo de esos tipos. Se dice que son `Copy`.
 
 `.clone()` hace una copia completa a propósito. Es correcto cuando de verdad necesitas dos datos independientes.
 Es un parche cuando lo pones solo para que el compilador se calle.
+
+Un `clone()` con motivo: guardas una lista original y quieres ordenar una versión aparte, sin tocar la primera.
+Ahí necesitas dos listas de verdad. Un `clone()` parche: el compilador dice `value moved here` y añades `.clone()`
+sin preguntarte por qué se movió. El programa compila, pero copia datos sin motivo y esconde lo que había que aprender.
 
 <!-- capitulo -->
 
@@ -110,6 +128,9 @@ Ahora se entiende lo de los dos textos:
 Regla práctica: los parámetros que solo leen texto se escriben `&str`. Así aceptan `"literal"` y también `&mi_string`.
 Lo mismo con las listas: `&[i32]` en lugar de `&Vec<i32>`.
 
+Si la función pide `&str` y tú tienes un `String`, basta con escribir `&saludo`: Rust convierte solo el `&String` en `&str`.
+Al revés no funciona, porque un `&str` no es dueño de nada y no puede volverse un `String` sin copiar el texto.
+
 ## Parte 4: prestar para cambiar (`&mut`)
 
 ```rust
@@ -123,6 +144,9 @@ println!("{saludo}");    // hola!
 ```
 
 Tres cosas tienen que decir `mut`: la variable (`let mut`), el préstamo (`&mut saludo`) y el parámetro (`&mut String`).
+
+Parece mucho, pero tiene un motivo: quien lee la llamada `gritar(&mut saludo)` sabe, sin abrir la función,
+que `saludo` puede cambiar. En otros lenguajes eso no se ve en la llamada.
 
 Y aquí está la regla 3: **o muchos lectores, o un escritor.**
 
@@ -161,6 +185,18 @@ Arreglos posibles, del mejor al peor:
 - **Clonar**: solo si de verdad necesitas dos datos.
 
 El hermano de este error es `E0499`: dos préstamos `&mut` a la vez. Se lee igual.
+
+Mira este caso, que sí compila:
+
+```rust
+let mut lista = vec![1, 2, 3];
+let primero = &lista[0];
+println!("{primero}");       // último uso del préstamo
+lista.push(4);               // ya no hay préstamo vivo: bien
+```
+
+Es casi el mismo código de antes; solo cambió el orden. El compilador mira dónde se usa cada préstamo
+por última vez, no dónde se cierra la llave.
 
 ## Parte 5: un préstamo no dura más que el dueño
 
@@ -209,6 +245,9 @@ help: consider introducing a named lifetime parameter
 `'a` es una **vida** (en inglés, *lifetime*): un nombre para «cuánto dura un préstamo».
 La firma corregida dice: «el resultado vale mientras valgan `a` y `b`». No cambia nada al ejecutar. Es solo información para el compilador.
 
+Una idea equivocada muy común es creer que `'a` hace que un dato viva más. No lo hace.
+Una vida solo **describe** una relación que ya existe. Si el dato muere antes, el compilador se queja igual, con `'a` o sin ella.
+
 En este curso casi no escribirás vidas. Con una función y un solo parámetro prestado, el compilador las deduce.
 Si te ves poniendo `'a` en muchos sitios, para: casi siempre hay un diseño más simple, con datos propios.
 
@@ -223,6 +262,14 @@ Lee una función por lo que pide:
 | `texto: String` | «Me lo quedo» | ya no puede usarlo |
 | `texto: &str` o `&String` | «Lo miro y te lo devuelvo» | lo sigue teniendo, igual |
 | `texto: &mut String` | «Lo cambio y te lo devuelvo» | lo sigue teniendo, cambiado |
+
+Para elegir la firma de una función tuya, pregúntate qué hace con el dato. Si solo lo lee, pide `&str` o `&[T]`.
+Si lo cambia y quien llama lo necesita después, pide `&mut`. Si lo guarda dentro de otra cosa, por ejemplo en un struct
+que vivirá más que la llamada, pide el valor entero. Empieza siempre por lo más modesto, el préstamo de lectura,
+y sube solo si el diseño lo pide.
+
+Lo mismo vale para lo que devuelve. Si la función fabrica un dato nuevo, lo devuelve entero: `String`, `Vec`.
+Devolver una referencia solo tiene sentido si apunta a algo que recibió como parámetro.
 
 ## Seis programas rotos
 
@@ -279,6 +326,10 @@ println!("{referencia}");
 Pistas: 1 y 2 son de mover. 3 es de `mut`. 4 y 5 son de «muchos lectores o un escritor». 6 es de «el préstamo dura más que el dueño» (`E0597`).
 En el programa 2, `{numeros:?}` imprime la lista en formato de depuración.
 
+No te saltes la predicción. Escribir en un papel «error de mover en la línea 3» antes de compilar te obliga
+a aplicar las reglas con tu cabeza, no con la del compilador. Si fallas, no pasa nada: compara tu predicción
+con el mensaje y busca qué regla no viste. Ese ejercicio es el que hace que, en unas semanas, tu código compile a la primera.
+
 ## Pídeselo al agente
 
 > Tengo este error de Rust [pega el mensaje completo]. No me des el código arreglado.
@@ -296,6 +347,9 @@ Los agentes, cuando el compilador protesta, tienden a salir por el camino corto.
 - Y lo de siempre: `cargo check`, `cargo clippy` y `cargo test`, ejecutados por ti.
 
 Buscar los `clone()` es rápido: `git diff` y mira las líneas nuevas.
+
+No todos los `clone()` son malos. Si el agente da un motivo concreto, como guardar una copia antes de cambiar el original,
+acéptalo. Lo que no vale es «lo puse porque el compilador se quejaba»: ahí hay algo que entender, y es justo lo que esta lección enseña.
 
 ## Práctica
 

@@ -29,6 +29,17 @@ fn main() {
 }
 ```
 
+Una variable se puede **volver a declarar** con otro `let`. Se llama *shadowing* (sombra): el nombre nuevo tapa al anterior.
+
+```rust
+let texto = "42";
+let texto: i32 = texto.parse().unwrap_or(0);   // mismo nombre, ahora es un número
+```
+
+No es lo mismo que `mut`. Con `mut` cambias el valor, pero el tipo sigue siendo el mismo.
+Con un nuevo `let` creas otra variable, que incluso puede tener otro tipo.
+Sirve para transformar un dato paso a paso sin inventar nombres como `texto2`.
+
 ## Los tipos que vas a usar
 
 | Tipo | Qué es | Ejemplo |
@@ -45,6 +56,11 @@ fn main() {
 | `[i32; 3]` | Arreglo de tamaño fijo | `[1, 2, 3]` |
 | `Vec<i32>` | Lista que crece | `vec![1, 2, 3]` |
 
+¿Por qué tantos enteros? Porque cada uno ocupa un tamaño fijo en memoria. Un `i32` llega hasta unos dos mil millones; un `u8`, solo hasta 255.
+Si una suma se pasa del límite, en modo de desarrollo el programa se detiene con un aviso de desbordamiento (*overflow*),
+en vez de dar un número equivocado en silencio. Cuando dudes: `i32` para números en general,
+`u64` para cantidades grandes que nunca son negativas y `usize` para posiciones en una lista.
+
 Hay **dos tipos de texto**. Es lo primero que sorprende. Por ahora basta esto:
 `"hola"` es un `&str`. Para guardar un texto y cambiarlo se usa `String`. De `&str` a `String`: `.to_string()`.
 La lección 3 explica por qué hay dos.
@@ -60,6 +76,9 @@ fn sumar(a: i32, b: i32) -> i32 {
 - Los tipos de los parámetros y del resultado **siempre se escriben**.
 - La última línea **sin punto y coma** es el valor que se devuelve. Con punto y coma, no devuelve nada.
 - `return` existe, pero se usa solo para salir antes.
+
+Los nombres de funciones y variables se escriben en minúsculas, con guiones bajos: `calcular_total`, no `calcularTotal`.
+Si no lo haces, el compilador no falla, pero te muestra un aviso.
 
 ## `if` y bucles
 
@@ -145,6 +164,32 @@ error[E0308]: mismatched types
 `()` se lee «nada». La función prometió un `i32` y, con el punto y coma, no devuelve nada.
 `E0308` (tipos que no coinciden) es el error que más verás. Siempre dice qué esperaba y qué encontró.
 
+**Cuatro: comparar enteros de tipos distintos.**
+
+```rust
+let edad: i32 = 20;
+let limite: i64 = 18;
+if edad > limite { println!("pasa"); }
+```
+
+```
+error[E0308]: mismatched types
+  |
+3 |     if edad > limite { println!("pasa"); }
+  |               ^^^^^^ expected `i32`, found `i64`
+```
+
+Otra vez `E0308`. Para Rust, `i32` e `i64` son tipos distintos aunque los dos sean enteros, y no se convierten solos.
+Lo más sencillo es declarar los dos con el mismo tipo. Si de verdad tienen que ser distintos, convierte el pequeño al grande:
+`i64::from(edad) > limite`. Funciona porque todo `i32` cabe en un `i64`.
+
+Fíjate en lo que tienen en común los cuatro casos: el arreglo es pequeño y el compilador casi lo escribe por ti.
+Lo difícil no es arreglarlo, es **entender por qué** falló. Antes de aceptar la ayuda, di en voz alta qué esperaba
+el compilador y qué encontró. Si no puedes decirlo, todavía no lo entendiste.
+
+Cuando le pases un error al agente, pásale el mensaje **entero**, desde `error[...]` hasta la última línea.
+Con solo la primera línea pierde el dibujo con el lugar exacto y la ayuda, y responde a ciegas.
+
 ## Pídeselo al agente
 
 > En ejercicios/01-tipos, no resuelvas nada. Explícame el reto 5 con un ejemplo distinto
@@ -152,12 +197,20 @@ error[E0308]: mismatched types
 
 Fíjate en el pedido: **le pides que explique, no que resuelva**. Los retos son tuyos.
 
+Pedir explicaciones en vez de soluciones parece más lento, pero es la forma de aprender con un agente.
+Si te resuelve el reto, la prueba pasa y tú no sabes por qué. Si te lo explica con otro ejemplo,
+tienes que llevar la idea a tu código, y eso es justo lo que fija lo aprendido.
+Cuando ya domines un tema, sí puedes pedirle código y dedicarte a revisarlo.
+
 ## Revisa lo que hizo
 
 - ¿Cambió algún archivo? No debía. Míralo con `git status` o `git diff`.
 - Si en otro pedido escribe código: `cargo check`, `cargo clippy`, `cargo test`.
 - ¿Puso `mut` en variables que no cambian? El compilador avisa con «variable does not need to be mutable».
 - ¿Convirtió con `as` (por ejemplo `x as u8`)? `as` puede cortar el número sin avisar. Pregunta si sirve `from` o `try_from`.
+
+Un ejemplo de por qué importa: si `x` vale 300, `x as u8` no da error, da 44. El número no cabe y se queda con lo que entra.
+Con `u8::try_from(x)` recibes un error que puedes manejar. En un precio o una cantidad, ese 44 silencioso es un fallo difícil de encontrar.
 
 ## Práctica
 
@@ -167,6 +220,9 @@ cargo test --manifest-path ejercicios/01-tipos/Cargo.toml
 
 Resuelve los siete retos. Uno por uno: cambia un `todo!()`, ejecuta, lee.
 Después, sin mirar, escribe en un proyecto nuevo una función que diga si un año es bisiesto, con sus pruebas.
+
+La regla del bisiesto: divisible por 4, salvo los divisibles por 100, que solo lo son si también son divisibles por 400.
+Escribe una prueba para cada parte de la regla, por ejemplo con 2024, 1900 y 2000.
 
 ## Listo cuando…
 
