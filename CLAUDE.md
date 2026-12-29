@@ -69,3 +69,12 @@ Si cambia el tiempo de una lección, cambiar las dos tablas, la línea «Tiempo�
   que las pruebas se pueden pasar.
 - Los mensajes de error citados en las lecciones se escribieron de memoria: compararlos con los de la versión actual del compilador.
 - Lección 10: el ejemplo de sqlx con SQLite y las etiquetas de las imágenes de Docker están sin confirmar.
+
+## Perfil del estudiante (`perfil.js`)
+
+`perfil.js` es el mismo archivo en todos los cursos (cuántica, Docker, Agentes, Laravel, Next.js, Rust e inglés).
+La primera vez pregunta nombre, correo y trato (masculino, femenino o neutro) y lo guarda **solo en el
+navegador** (`localStorage` "cursos-perfil", compartido por todos los cursos del sitio); no se envía a ningún lado.
+`capitulos.js` lo usa para hablar al estudiante por su nombre ("¡Capítulo aprobado, David!") y para el botón
+"Mi progreso" (resumen para copiar o enviar al correo o por WhatsApp). La narración grabada no dice el nombre:
+es la misma para todos. Si se cambia `perfil.js`, copiarlo igual a todos los cursos.
